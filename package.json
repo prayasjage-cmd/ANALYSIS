@@ -1,0 +1,33 @@
+{
+  "name": "bgmi-analyst-hq",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first BGMI/PUBG esports analysis workstation (Phase 1 technical foundation)",
+  "engines": {
+    "node": ">=26.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "npm run dev --workspace=@bgmi/backend",
+    "dev:frontend": "npm run dev --workspace=@bgmi/frontend",
+    "build": "npm run build --workspace=@bgmi/shared && npm run build --workspace=@bgmi/backend && npm run build --workspace=@bgmi/frontend",
+    "typecheck": "npm run typecheck --workspace=@bgmi/shared && npm run typecheck --workspace=@bgmi/backend && npm run typecheck --workspace=@bgmi/frontend",
+    "lint": "eslint .",
+    "test": "npm run build --workspace=@bgmi/shared && npm run test --workspace=@bgmi/backend && npm run test --workspace=@bgmi/frontend",
+    "probe:sqlite": "node scripts/probe-sqlite.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.59.0"
+  }
+}

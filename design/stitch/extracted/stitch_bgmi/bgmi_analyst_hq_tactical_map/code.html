@@ -1,0 +1,892 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactical Map — BGMI Analyst HQ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#00424E',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#101418',
+        'on-background': '#E1E2E9',
+        'surface': '#101418',
+        'surface-dim': '#101418',
+        'surface-bright': '#36393F',
+        'surface-container-lowest': '#0B0E13',
+        'surface-container-low': '#191C21',
+        'surface-container': '#1D2025',
+        'surface-container-high': '#272A2F',
+        'surface-container-highest': '#32353A',
+        'on-surface': '#E1E2E9',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2E9',
+        'inverse-on-surface': '#2E3036',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Left Sidebar (Desktop & Laptop: lg+) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-primary-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="7"></circle>
+              <line x1="12" y1="2" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="22" y2="12"></line>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">BGMI Analyst HQ</span>
+            <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">LOCAL WORKSPACE</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../tournaments/Tournaments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tournaments</span>
+          </a>
+          <a href="../teams/Teams.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Teams</span>
+          </a>
+          <a href="../match-analysis/MatchAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Match Analysis</span>
+          </a>
+          <a href="#tactical-map" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tactical Map</span>
+          </a>
+          <a href="../player-analysis/PlayerAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Player Analysis</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Local-First Status -->
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">SQLite Local Store</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">UI Preview • Sample Data</span>
+      </div>
+    </aside>
+
+    <!-- Tablet/Mobile Slide-Over Navigation Drawer (< lg) -->
+    <div id="mobile-nav-backdrop" hidden class="fixed inset-0 z-40 bg-black/60 lg:hidden" aria-hidden="true"></div>
+    <aside id="mobile-nav-drawer" hidden aria-label="Mobile Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between lg:hidden">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-on-primary-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="7"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">BGMI Analyst HQ</span>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">LOCAL WORKSPACE</span>
+            </div>
+          </div>
+          <button id="mobile-nav-close" type="button" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Tablet Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../tournaments/Tournaments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tournaments</span>
+          </a>
+          <a href="../teams/Teams.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Teams</span>
+          </a>
+          <a href="../match-analysis/MatchAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Match Analysis</span>
+          </a>
+          <a href="#tactical-map" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tactical Map</span>
+          </a>
+          <a href="../player-analysis/PlayerAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Player Analysis</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">SQLite Local Store</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">UI Preview • Sample Data</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (Reusable App Shell) -->
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tactical Map</h1>
+          <span class="hidden xl:inline-flex px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Illustrative Sample Dataset</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md lg:gap-gutter-lg shrink-0">
+          <!-- Global Search -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-48 md:w-64 xl:w-80 bg-surface-container-low border border-outline-variant rounded focus-within:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-outline pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Global search" placeholder="Search matches, teams, players..." class="w-full bg-transparent border-0 text-body-sm text-on-surface placeholder:text-outline focus:ring-0 py-gutter-sm px-gutter-sm">
+            <span class="hidden md:inline font-mono text-mono-sm text-outline pr-gutter-md" data-design-text-token="mono-sm">⌘K</span>
+          </form>
+
+          <!-- Notification Trigger -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-secondary"></span>
+          </button>
+
+          <!-- Analyst Profile -->
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-outline-variant shrink-0">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">AK</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-tight" data-design-text-token="label-lg">Aarav Kapoor</span>
+              <span class="font-label text-label-sm text-outline leading-tight" data-design-text-token="label-sm">Lead Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Tactical Map Workspace -->
+      <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Compact Map Controls & Placement Toolbar -->
+        <section aria-label="Tactical Map Controls" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <!-- Left: Map & Team Selectors -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="map-selector" class="font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Map</label>
+              <select id="map-selector" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface py-gutter-xs pl-gutter-md pr-8 focus:border-primary focus:ring-0">
+                <option value="Erangel">Erangel</option>
+                <option value="Miramar">Miramar</option>
+                <option value="Sanhok">Sanhok</option>
+                <option value="Vikendi">Vikendi</option>
+                <option value="Nusa">Nusa</option>
+                <option value="Karakin">Karakin</option>
+                <option value="Livik">Livik</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <label for="team-selector" class="font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Team</label>
+              <select id="team-selector" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface py-gutter-xs pl-gutter-md pr-8 focus:border-primary focus:ring-0">
+                <option value="Team Soul">Team Soul (SOUL)</option>
+                <option value="GodLike Esports">GodLike Esports (GODL)</option>
+                <option value="Team XSpark">Team XSpark (TX)</option>
+                <option value="Orangutan">Orangutan (OG)</option>
+                <option value="All">All Squads</option>
+              </select>
+            </div>
+
+            <!-- Layer Toggles -->
+            <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-outline-variant" role="group" aria-label="Map Layers">
+              <button id="toggle-paths-btn" type="button" aria-pressed="true" class="layer-toggle px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-secondary border border-outline-variant font-label text-label-sm transition-colors duration-state-change">Paths</button>
+              <button id="toggle-zones-btn" type="button" aria-pressed="true" class="layer-toggle px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-primary border border-outline-variant font-label text-label-sm transition-colors duration-state-change">Zones</button>
+              <button id="toggle-pois-btn" type="button" aria-pressed="true" class="layer-toggle px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm transition-colors duration-state-change">POIs</button>
+            </div>
+          </div>
+
+          <!-- Right: Event Placement Tools -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Event Placement Tools">
+            <span class="font-label text-label-sm text-outline pr-gutter-xs hidden sm:inline" data-design-text-token="label-sm">Place:</span>
+            <button type="button" data-tool="select" class="tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">near_me</span>
+              <span data-design-text-token="label-md">Inspect</span>
+            </button>
+            <button type="button" data-tool="drop" class="tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">flight_land</span>
+              <span data-design-text-token="label-md">Drop</span>
+            </button>
+            <button type="button" data-tool="fight" class="tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">swords</span>
+              <span data-design-text-token="label-md">Fight</span>
+            </button>
+            <button type="button" data-tool="death" class="tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-error" aria-hidden="true">close</span>
+              <span data-design-text-token="label-md">Death</span>
+            </button>
+            <button type="button" data-tool="location" class="tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">push_pin</span>
+              <span data-design-text-token="label-md">Location</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Map Canvas (9 cols) + Event List & Legend (3 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Large Interactive Battle Royale Tactical Map Canvas -->
+          <section aria-label="Interactive Battle Royale Map" class="xl:col-span-9 bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col overflow-hidden">
+            <!-- Map Viewport -->
+            <div id="tactical-map-viewport" data-map-canvas="true" data-map-name="Erangel" data-zoom="1" class="relative w-full h-[560px] lg:h-[640px] overflow-hidden bg-surface-container-lowest select-none">
+
+              <!-- Top-Left Map Telemetry Overlay -->
+              <div class="absolute top-gutter-md left-gutter-md z-10 bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-xs flex items-center gap-gutter-md">
+                <span id="map-badge-name" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Erangel</span>
+                <span id="map-badge-size" class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">8×8 KM</span>
+                <span id="active-tool-hint" class="font-label text-label-sm text-outline hidden sm:inline" data-design-text-token="label-sm">Mode: Inspect</span>
+              </div>
+
+              <!-- Top-Right Map Zoom Controls -->
+              <div class="absolute top-gutter-md right-gutter-md z-10 flex items-center gap-gutter-xs bg-surface-container-lowest border border-outline-variant rounded p-gutter-xs">
+                <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="zoom-level-label" class="font-mono text-mono-sm text-on-surface px-gutter-sm tabular-nums" data-design-text-token="mono-sm">100%</span>
+                <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button id="zoom-reset-btn" type="button" aria-label="Reset zoom" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+                </button>
+              </div>
+
+              <!-- Scaled Tactical SVG Surface -->
+              <div id="map-transform-layer" class="w-full h-full origin-center transition-transform duration-150">
+                <svg id="tactical-map-svg" class="w-full h-full" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Battle Royale Tactical Map Canvas">
+                  <defs>
+                    <marker id="path-arrow-soul" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="#4CD7F6"></path>
+                    </marker>
+                    <marker id="path-arrow-godl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="#B4C5FF"></path>
+                    </marker>
+                    <marker id="path-arrow-tx" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="#4EDEA3"></path>
+                    </marker>
+                  </defs>
+
+                  <!-- Ocean / Outer Water -->
+                  <rect width="1000" height="720" fill="#0B131E"></rect>
+
+                  <!-- Main Battle Royale Terrain Layer (Switched dynamically by map) -->
+                  <g id="terrain-layer">
+                    <!-- Main Island Mass -->
+                    <path d="M 110,95 L 280,65 L 490,78 L 710,70 L 875,115 L 910,285 L 860,460 L 760,520 L 580,505 L 420,525 L 250,495 L 145,440 L 95,280 Z" fill="#18222B" stroke="#2C3C4A" stroke-width="2"></path>
+                    <!-- Southern Military Island (Erangel style) -->
+                    <path d="M 275,565 L 495,550 L 665,575 L 705,645 L 540,675 L 320,660 Z" fill="#18222B" stroke="#2C3C4A" stroke-width="2"></path>
+                    <!-- Elevation Contours -->
+                    <path d="M 210,160 C 310,130 430,150 510,205 C 570,250 520,340 420,355 C 300,370 190,295 210,160 Z" fill="#1D2832" stroke="#263440" stroke-width="1.2"></path>
+                    <path d="M 600,150 C 700,120 810,165 825,260 C 835,340 740,395 650,365 C 575,335 555,215 600,150 Z" fill="#1D2832" stroke="#263440" stroke-width="1.2"></path>
+                    <path d="M 330,220 C 390,200 450,235 445,285 C 440,320 375,325 335,295 C 305,270 305,230 330,220 Z" fill="#222F3A" stroke="#2C3C4A" stroke-width="1"></path>
+                    <!-- River / Waterway & Bridges -->
+                    <path d="M 105,340 Q 300,390 480,355 T 870,380" fill="none" stroke="#0F1C2A" stroke-width="14" stroke-linecap="round"></path>
+                    <line x1="340" y1="510" x2="350" y2="565" stroke="#434655" stroke-width="6"></line>
+                    <line x1="595" y1="505" x2="585" y2="565" stroke="#434655" stroke-width="6"></line>
+                    <!-- Tactical Ridge / Road Lines -->
+                    <path d="M 180,240 L 420,265 L 650,230 L 820,275" fill="none" stroke="#2F3B47" stroke-width="1.5" stroke-dasharray="6 4"></path>
+                    <path d="M 390,110 L 420,265 L 435,455" fill="none" stroke="#2F3B47" stroke-width="1.5" stroke-dasharray="6 4"></path>
+                  </g>
+
+                  <!-- 8x8 Tactical Grid (A-H, 1-8) -->
+                  <g id="tactical-grid" stroke="#434655" stroke-opacity="0.35" stroke-width="1">
+                    <line x1="125" y1="0" x2="125" y2="720"></line>
+                    <line x1="250" y1="0" x2="250" y2="720"></line>
+                    <line x1="375" y1="0" x2="375" y2="720"></line>
+                    <line x1="500" y1="0" x2="500" y2="720"></line>
+                    <line x1="625" y1="0" x2="625" y2="720"></line>
+                    <line x1="750" y1="0" x2="750" y2="720"></line>
+                    <line x1="875" y1="0" x2="875" y2="720"></line>
+                    <line x1="0" y1="90" x2="1000" y2="90"></line>
+                    <line x1="0" y1="180" x2="1000" y2="180"></line>
+                    <line x1="0" y1="270" x2="1000" y2="270"></line>
+                    <line x1="0" y1="360" x2="1000" y2="360"></line>
+                    <line x1="0" y1="450" x2="1000" y2="450"></line>
+                    <line x1="0" y1="540" x2="1000" y2="540"></line>
+                    <line x1="0" y1="630" x2="1000" y2="630"></line>
+                  </g>
+
+                  <!-- Grid Coordinate Labels -->
+                  <g fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="11" opacity="0.7">
+                    <text x="58" y="18">A</text><text x="183" y="18">B</text><text x="308" y="18">C</text><text x="433" y="18">D</text>
+                    <text x="558" y="18">E</text><text x="683" y="18">F</text><text x="808" y="18">G</text><text x="933" y="18">H</text>
+                    <text x="10" y="50">1</text><text x="10" y="140">2</text><text x="10" y="230">3</text><text x="10" y="320">4</text>
+                    <text x="10" y="410">5</text><text x="10" y="500">6</text><text x="10" y="590">7</text><text x="10" y="680">8</text>
+                  </g>
+
+                  <!-- Zone & Circle Visualization Layer -->
+                  <g id="zones-layer">
+                    <!-- Phase 1 Outer Ring -->
+                    <circle cx="515" cy="340" r="265" fill="none" stroke="#C3C6D7" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.55"></circle>
+                    <!-- Phase 3 Ring -->
+                    <circle cx="545" cy="315" r="165" fill="#2563EB" fill-opacity="0.06" stroke="#B4C5FF" stroke-width="2" stroke-dasharray="5 4"></circle>
+                    <!-- Phase 6 Active Safe Zone -->
+                    <circle cx="570" cy="295" r="78" fill="#4CD7F6" fill-opacity="0.08" stroke="#4CD7F6" stroke-width="2.5"></circle>
+                    <text x="570" y="210" text-anchor="middle" fill="#4CD7F6" font-family="Source Code Pro, monospace" font-size="11">SAFE ZONE P6</text>
+                  </g>
+
+                  <!-- POI Labels Layer (Updated per Map) -->
+                  <g id="pois-layer" fill="#C3C6D7" font-family="Inter, sans-serif" font-size="11" font-weight="500">
+                  </g>
+
+                  <!-- Team Movement Paths Layer -->
+                  <g id="paths-layer">
+                    <!-- Team Soul Path -->
+                    <path data-team-path="Team Soul" d="M 385,320 L 445,260 L 515,245 L 560,285" fill="none" stroke="#4CD7F6" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#path-arrow-soul)"></path>
+                    <!-- GodLike Path -->
+                    <path data-team-path="GodLike Esports" d="M 215,175 L 330,195 L 470,220 L 545,270" fill="none" stroke="#B4C5FF" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#path-arrow-godl)"></path>
+                    <!-- Team XSpark Path -->
+                    <path data-team-path="Team XSpark" d="M 690,210 L 650,260 L 605,295" fill="none" stroke="#4EDEA3" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#path-arrow-tx)"></path>
+                  </g>
+
+                  <!-- Event Markers Layer -->
+                  <g id="markers-layer"></g>
+                </svg>
+              </div>
+
+              <!-- Bottom Status Bar -->
+              <div class="absolute bottom-gutter-md left-gutter-md z-10 bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-xs flex items-center gap-gutter-md">
+                <span id="canvas-status-text" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Click any marker to inspect • Select a tool above to place events</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Panel: Event List & Map Legend (3 cols) -->
+          <aside class="xl:col-span-3 flex flex-col gap-gutter-lg">
+
+            <!-- Event List / Timeline -->
+            <section aria-labelledby="map-events-heading" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md flex-1">
+              <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 id="map-events-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Event List</h2>
+                <span id="map-event-count" class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">5 markers</span>
+              </header>
+
+              <ul id="map-event-list" class="flex flex-col gap-gutter-sm max-h-[340px] overflow-y-auto pr-gutter-xs"></ul>
+
+              <p class="font-label text-label-sm text-outline pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">
+                Choose Drop, Fight, Death, or Location above and click the map to add a marker without extra forms.
+              </p>
+            </section>
+
+            <!-- Map Legend -->
+            <section aria-labelledby="legend-heading" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="border-b border-outline-variant pb-gutter-sm">
+                <h2 id="legend-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Map Legend</h2>
+              </header>
+
+              <div class="grid grid-cols-2 xl:grid-cols-1 gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-full bg-secondary inline-block shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Drop Zone</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-full bg-warning inline-block shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Fight / Engagement</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-full bg-error inline-block shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Death / Elimination</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-full bg-success inline-block shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Important Location</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant xl:col-span-1 col-span-2">
+                  <span class="w-5 border-t-2 border-dashed border-secondary inline-block shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Team Movement Path</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm xl:col-span-1 col-span-2">
+                  <span class="w-4 h-4 rounded-full border-2 border-secondary inline-block shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Safe Zone Circle</span>
+                </div>
+              </div>
+            </section>
+
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Tablet/Mobile Navigation Drawer
+      const navToggle = document.getElementById('mobile-nav-toggle');
+      const navDrawer = document.getElementById('mobile-nav-drawer');
+      const navBackdrop = document.getElementById('mobile-nav-backdrop');
+      const navClose = document.getElementById('mobile-nav-close');
+
+      function openNav() {
+        navDrawer.hidden = false;
+        navBackdrop.hidden = false;
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        navDrawer.hidden = true;
+        navBackdrop.hidden = true;
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (navToggle) navToggle.addEventListener('click', openNav);
+      if (navClose) navClose.addEventListener('click', closeNav);
+      if (navBackdrop) navBackdrop.addEventListener('click', closeNav);
+
+      // Map Definitions (All 7 BGMI Maps)
+      const mapConfigs = {
+        Erangel: {
+          size: '8×8 KM',
+          pois: [
+            { name: 'Georgopol', x: 205, y: 175 },
+            { name: 'Rozhok', x: 455, y: 215 },
+            { name: 'Yasnaya', x: 695, y: 195 },
+            { name: 'School', x: 392, y: 242 },
+            { name: 'Pochinki', x: 330, y: 348 },
+            { name: 'Mylta', x: 705, y: 405 },
+            { name: 'Sosnovka Base', x: 465, y: 615 }
+          ]
+        },
+        Miramar: {
+          size: '8×8 KM',
+          pois: [
+            { name: 'El Pozo', x: 210, y: 225 },
+            { name: 'San Martin', x: 460, y: 205 },
+            { name: 'Pecado', x: 440, y: 345 },
+            { name: 'Hacienda', x: 525, y: 255 },
+            { name: 'Los Leones', x: 685, y: 435 },
+            { name: 'Chumacera', x: 345, y: 465 }
+          ]
+        },
+        Sanhok: {
+          size: '4×4 KM',
+          pois: [
+            { name: 'Bootcamp', x: 490, y: 295 },
+            { name: 'Paradise Resort', x: 655, y: 225 },
+            { name: 'Ruins', x: 320, y: 345 },
+            { name: 'Pai Nan', x: 445, y: 445 },
+            { name: 'Quarry', x: 365, y: 495 }
+          ]
+        },
+        Vikendi: {
+          size: '6×6 KM',
+          pois: [
+            { name: 'Castle', x: 460, y: 335 },
+            { name: 'Dino Park', x: 345, y: 445 },
+            { name: 'Villa', x: 605, y: 285 },
+            { name: 'Cosmodrome', x: 685, y: 185 },
+            { name: 'Goroka', x: 315, y: 215 }
+          ]
+        },
+        Nusa: {
+          size: '1×1 KM',
+          pois: [
+            { name: 'Telepak Town', x: 495, y: 310 },
+            { name: 'Science Center', x: 340, y: 235 },
+            { name: 'Regal Resort', x: 660, y: 255 },
+            { name: 'Crystal Bay', x: 365, y: 445 }
+          ]
+        },
+        Karakin: {
+          size: '2×2 KM',
+          pois: [
+            { name: 'Al Habar', x: 650, y: 195 },
+            { name: 'Bashara', x: 310, y: 295 },
+            { name: 'Al Hayik', x: 495, y: 455 },
+            { name: 'Hadiqa Nemo', x: 665, y: 410 }
+          ]
+        },
+        Livik: {
+          size: '2×2 KM',
+          pois: [
+            { name: 'Midstein', x: 485, y: 295 },
+            { name: 'Power Plant', x: 325, y: 215 },
+            { name: 'Blomster', x: 265, y: 165 },
+            { name: 'East Port', x: 745, y: 315 },
+            { name: 'Holdhus', x: 385, y: 495 }
+          ]
+        }
+      };
+
+      const markerStyles = {
+        drop: { color: '#4CD7F6', label: 'Drop', badgeBg: 'bg-secondary-container text-on-secondary-container' },
+        fight: { color: '#FFB95F', label: 'Fight', badgeBg: 'bg-warning-container text-on-warning-container' },
+        death: { color: '#FFB3AD', label: 'Death', badgeBg: 'bg-error-container text-on-error-container' },
+        location: { color: '#4EDEA3', label: 'Location', badgeBg: 'bg-success-container text-on-success-container' }
+      };
+
+      let events = [
+        { id: 1, type: 'drop', label: 'Pochinki Drop', team: 'Team Soul', x: 385, y: 320 },
+        { id: 2, type: 'location', label: 'School Ridge Hold', team: 'Team Soul', x: 445, y: 260 },
+        { id: 3, type: 'fight', label: 'Compound Clash', team: 'Team Soul', x: 515, y: 245 },
+        { id: 4, type: 'death', label: 'Final Circle Knock', team: 'Team Soul', x: 560, y: 285 },
+        { id: 5, type: 'drop', label: 'Georgopol Drop', team: 'GodLike Esports', x: 215, y: 175 }
+      ];
+
+      let activeTool = 'select';
+      let zoom = 1;
+      let nextId = 6;
+
+      const mapSelector = document.getElementById('map-selector');
+      const teamSelector = document.getElementById('team-selector');
+      const mapBadgeName = document.getElementById('map-badge-name');
+      const mapBadgeSize = document.getElementById('map-badge-size');
+      const poisLayer = document.getElementById('pois-layer');
+      const markersLayer = document.getElementById('markers-layer');
+      const eventListEl = document.getElementById('map-event-list');
+      const eventCountEl = document.getElementById('map-event-count');
+      const svgEl = document.getElementById('tactical-map-svg');
+      const transformLayer = document.getElementById('map-transform-layer');
+      const viewportEl = document.getElementById('tactical-map-viewport');
+      const activeToolHint = document.getElementById('active-tool-hint');
+
+      function renderPois() {
+        const cfg = mapConfigs[mapSelector.value] || mapConfigs.Erangel;
+        mapBadgeName.textContent = mapSelector.value;
+        mapBadgeSize.textContent = cfg.size;
+        viewportEl.dataset.mapName = mapSelector.value;
+
+        poisLayer.innerHTML = '';
+        cfg.pois.forEach((poi) => {
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', poi.x);
+          dot.setAttribute('cy', poi.y);
+          dot.setAttribute('r', '2.5');
+          dot.setAttribute('fill', '#8D90A0');
+
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('x', poi.x + 6);
+          txt.setAttribute('y', poi.y + 3);
+          txt.textContent = poi.name;
+
+          g.appendChild(dot);
+          g.appendChild(txt);
+          poisLayer.appendChild(g);
+        });
+      }
+
+      function renderPaths() {
+        const selectedTeam = teamSelector.value;
+        document.querySelectorAll('[data-team-path]').forEach((pathEl) => {
+          const show = selectedTeam === 'All' || pathEl.dataset.teamPath === selectedTeam;
+          pathEl.style.display = show ? 'inline' : 'none';
+        });
+      }
+
+      function renderEvents() {
+        const selectedTeam = teamSelector.value;
+        const visibleEvents = events.filter((ev) => selectedTeam === 'All' || ev.team === selectedTeam);
+
+        markersLayer.innerHTML = '';
+        eventListEl.innerHTML = '';
+        eventCountEl.textContent = visibleEvents.length + (visibleEvents.length === 1 ? ' marker' : ' markers');
+
+        visibleEvents.forEach((ev) => {
+          const style = markerStyles[ev.type] || markerStyles.location;
+
+          // SVG Marker
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'cursor-pointer');
+
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('cx', ev.x);
+          ring.setAttribute('cy', ev.y);
+          ring.setAttribute('r', '10');
+          ring.setAttribute('fill', style.color);
+          ring.setAttribute('fill-opacity', '0.18');
+          ring.setAttribute('stroke', style.color);
+          ring.setAttribute('stroke-width', '1.8');
+
+          const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          core.setAttribute('cx', ev.x);
+          core.setAttribute('cy', ev.y);
+          core.setAttribute('r', '4');
+          core.setAttribute('fill', style.color);
+
+          const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label.setAttribute('x', ev.x + 13);
+          label.setAttribute('y', ev.y + 4);
+          label.setAttribute('fill', '#E1E2E9');
+          label.setAttribute('font-family', 'Inter, sans-serif');
+          label.setAttribute('font-size', '11');
+          label.textContent = ev.label;
+
+          g.appendChild(ring);
+          g.appendChild(core);
+          g.appendChild(label);
+          markersLayer.appendChild(g);
+
+          // Sidebar List Item
+          const li = document.createElement('li');
+          li.className = 'bg-surface-container border border-outline-variant rounded p-gutter-sm flex items-center justify-between gap-gutter-sm';
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-sm min-w-0">' +
+              '<span class="px-gutter-xs py-0.5 rounded-sm font-label text-label-sm shrink-0 ' + style.badgeBg + '">' + style.label + '</span>' +
+              '<span class="font-body text-body-sm text-on-surface truncate">' + ev.label + '</span>' +
+            '</div>' +
+            '<button type="button" data-remove-id="' + ev.id + '" aria-label="Remove marker" class="text-outline hover:text-error shrink-0">' +
+              '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>' +
+            '</button>';
+          eventListEl.appendChild(li);
+        });
+      }
+
+      // Tool Selection
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTool = btn.dataset.tool;
+          document.querySelectorAll('.tool-btn').forEach((b) => {
+            const selected = b === btn;
+            b.classList.toggle('bg-primary-container', selected);
+            b.classList.toggle('text-on-primary-container', selected);
+            b.classList.toggle('bg-surface-container', !selected);
+            b.classList.toggle('text-on-surface-variant', !selected);
+          });
+          activeToolHint.textContent = activeTool === 'select' ? 'Mode: Inspect' : 'Click map to place ' + markerStyles[activeTool].label;
+          svgEl.style.cursor = activeTool === 'select' ? 'default' : 'crosshair';
+        });
+      });
+
+      // Click-to-place Marker (Simple, zero required fields)
+      svgEl.addEventListener('click', (e) => {
+        if (activeTool === 'select') return;
+        const rect = svgEl.getBoundingClientRect();
+        const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000);
+        const y = Math.round(((e.clientY - rect.top) / rect.height) * 720);
+        const team = teamSelector.value === 'All' ? 'Team Soul' : teamSelector.value;
+        const style = markerStyles[activeTool];
+
+        events.push({
+          id: nextId++,
+          type: activeTool,
+          label: style.label + ' #' + nextId,
+          team: team,
+          x: x,
+          y: y
+        });
+        renderEvents();
+      });
+
+      // Remove Marker
+      eventListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-id]');
+        if (!btn) return;
+        const id = parseInt(btn.dataset.removeId, 10);
+        events = events.filter((ev) => ev.id !== id);
+        renderEvents();
+      });
+
+      // Zoom Controls
+      const zoomLabel = document.getElementById('zoom-level-label');
+      function applyZoom() {
+        transformLayer.style.transform = 'scale(' + zoom + ')';
+        zoomLabel.textContent = Math.round(zoom * 100) + '%';
+        viewportEl.dataset.zoom = String(zoom);
+      }
+      document.getElementById('zoom-in-btn').addEventListener('click', () => {
+        zoom = Math.min(2.0, +(zoom + 0.25).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', () => {
+        zoom = Math.max(1.0, +(zoom - 0.25).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoom-reset-btn').addEventListener('click', () => {
+        zoom = 1;
+        applyZoom();
+      });
+
+      // Layer Toggles
+      function setupLayerToggle(btnId, layerId) {
+        const btn = document.getElementById(btnId);
+        const layer = document.getElementById(layerId);
+        btn.addEventListener('click', () => {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!pressed));
+          layer.style.display = pressed ? 'none' : 'inline';
+          btn.classList.toggle('opacity-50', pressed);
+        });
+      }
+      setupLayerToggle('toggle-paths-btn', 'paths-layer');
+      setupLayerToggle('toggle-zones-btn', 'zones-layer');
+      setupLayerToggle('toggle-pois-btn', 'pois-layer');
+
+      mapSelector.addEventListener('change', renderPois);
+      teamSelector.addEventListener('change', () => {
+        renderPaths();
+        renderEvents();
+      });
+
+      // Deep-link query params (?map=Erangel&team=Team+Soul)
+      const params = new URLSearchParams(window.location.search);
+      const mapParam = params.get('map');
+      const teamParam = params.get('team');
+      if (mapParam && Array.from(mapSelector.options).some((o) => o.value === mapParam)) {
+        mapSelector.value = mapParam;
+      }
+      if (teamParam && Array.from(teamSelector.options).some((o) => o.value === teamParam)) {
+        teamSelector.value = teamParam;
+      }
+
+      renderPois();
+      renderPaths();
+      renderEvents();
+    })();
+  </script>
+
+
+</body></html>

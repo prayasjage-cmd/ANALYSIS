@@ -5,18 +5,15 @@ import { dirname, resolve } from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
 function spawnNpm(args, options = {}) {
-  if (process.platform === 'win32') {
-    return spawn('cmd.exe', ['/d', '/s', '/c', 'npm', ...args], {
-      cwd: rootDir,
-      stdio: 'inherit',
-      ...options,
-    });
-  }
-  return spawn('npm', args, {
+  const spawnOptions = {
     cwd: rootDir,
-    stdio: 'inherit',
+    stdio: ['ignore', 'inherit', 'inherit'],
     ...options,
-  });
+  };
+  if (process.platform === 'win32') {
+    return spawn('cmd.exe', ['/d', '/s', '/c', 'npm', ...args], spawnOptions);
+  }
+  return spawn('npm', args, spawnOptions);
 }
 
 function runStep(args) {

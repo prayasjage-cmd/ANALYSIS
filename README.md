@@ -2,7 +2,7 @@
 
 A professional, **local-first** BGMI/PUBG esports analysis workstation running directly on Windows 11.
 
-> **Current Status:** Phase 1 — Technical Foundation is complete. Stitch UI integration and domain features are intentionally deferred to later phases.
+> **Current Status:** Phase 2 — Stitch Design Integration is implemented (`npm run dev` serves all 8 Stitch screens on `http://127.0.0.1:5173` backed by the Phase 1 API on `http://127.0.0.1:3001`). Database CRUD, exports, and map editing remain deferred to later phases.
 
 ## Architecture Overview
 

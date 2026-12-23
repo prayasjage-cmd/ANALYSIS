@@ -1,0 +1,1200 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams — BGMI Analyst HQ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#00424E',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#101418',
+        'on-background': '#E1E2E9',
+        'surface': '#101418',
+        'surface-dim': '#101418',
+        'surface-bright': '#36393F',
+        'surface-container-lowest': '#0B0E13',
+        'surface-container-low': '#191C21',
+        'surface-container': '#1D2025',
+        'surface-container-high': '#272A2F',
+        'surface-container-highest': '#32353A',
+        'on-surface': '#E1E2E9',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2E9',
+        'inverse-on-surface': '#2E3036',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Left Sidebar (Desktop & Laptop: lg+) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-primary-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="7"></circle>
+              <line x1="12" y1="2" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="22" y2="12"></line>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">BGMI Analyst HQ</span>
+            <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">LOCAL WORKSPACE</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../tournaments/Tournaments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tournaments</span>
+          </a>
+          <a href="#teams" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Teams</span>
+          </a>
+          <a href="../match-analysis/MatchAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Match Analysis</span>
+          </a>
+          <a href="../tactical-map/TacticalMap.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tactical Map</span>
+          </a>
+          <a href="../player-analysis/PlayerAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Player Analysis</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Local-First Status -->
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">SQLite Local Store</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">UI Preview • Sample Data</span>
+      </div>
+    </aside>
+
+    <!-- Tablet/Mobile Slide-Over Navigation Drawer (< lg) -->
+    <div id="mobile-nav-backdrop" hidden class="fixed inset-0 z-40 bg-black/60 lg:hidden" aria-hidden="true"></div>
+    <aside id="mobile-nav-drawer" hidden aria-label="Mobile Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between lg:hidden">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-on-primary-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="7"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">BGMI Analyst HQ</span>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">LOCAL WORKSPACE</span>
+            </div>
+          </div>
+          <button id="mobile-nav-close" type="button" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Tablet Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../tournaments/Tournaments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tournaments</span>
+          </a>
+          <a href="#teams" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Teams</span>
+          </a>
+          <a href="../match-analysis/MatchAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Match Analysis</span>
+          </a>
+          <a href="../tactical-map/TacticalMap.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tactical Map</span>
+          </a>
+          <a href="../player-analysis/PlayerAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Player Analysis</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">SQLite Local Store</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">UI Preview • Sample Data</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (Reusable App Shell) -->
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Teams</h1>
+          <span class="hidden xl:inline-flex px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Illustrative Sample Dataset</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md lg:gap-gutter-lg shrink-0">
+          <!-- Global Search -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-48 md:w-64 xl:w-80 bg-surface-container-low border border-outline-variant rounded focus-within:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-outline pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Global search" placeholder="Search matches, teams, players..." class="w-full bg-transparent border-0 text-body-sm text-on-surface placeholder:text-outline focus:ring-0 py-gutter-sm px-gutter-sm">
+            <span class="hidden md:inline font-mono text-mono-sm text-outline pr-gutter-md" data-design-text-token="mono-sm">⌘K</span>
+          </form>
+
+          <!-- Notification Trigger -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-secondary"></span>
+          </button>
+
+          <!-- Analyst Profile -->
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-outline-variant shrink-0">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">AK</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-tight" data-design-text-token="label-lg">Aarav Kapoor</span>
+              <span class="font-label text-label-sm text-outline leading-tight" data-design-text-token="label-sm">Lead Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Workspace -->
+      <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl flex flex-col gap-section">
+
+        <!-- Page Header & Add Team Action -->
+        <section aria-labelledby="teams-heading" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="teams-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Team Roster &amp; Performance</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Compare competitive BGMI squads, track tournament participation, and inspect roster metrics.</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <button id="add-team-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Team</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Team Overview KPIs (responsive 1 -> 2 -> 4 column grid) -->
+        <section aria-label="Teams Overview" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Teams Tracked</h3>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">groups</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">48</p>
+              <span class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">16 Tier-1 rosters</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Active Rosters</h3>
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">emoji_events</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">24</p>
+              <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">In 3 live events</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Avg Placement</h3>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">leaderboard</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">#5.4</p>
+              <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">-0.8 vs Split 1</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Avg Points / Match</h3>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">trending_up</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">11.8</p>
+              <span class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">+1.4 pts trend</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Search, Filtering & Team Comparison Table -->
+        <section aria-label="Team Comparison" class="flex flex-col gap-gutter-lg">
+
+          <!-- Search & Filter Toolbar -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md flex-1 min-w-0">
+              <!-- Search Input -->
+              <div class="relative flex items-center w-full sm:w-72 bg-surface-container border border-outline-variant rounded focus-within:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px] text-outline pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="team-search" type="search" aria-label="Filter teams by name, tag, or tournament" placeholder="Filter teams, tags, or events..." class="w-full bg-transparent border-0 text-body-sm text-on-surface placeholder:text-outline focus:ring-0 py-gutter-sm px-gutter-sm">
+              </div>
+
+              <!-- Tier Filter Pills -->
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by tier">
+                <button type="button" data-tier-filter="all" class="tier-pill px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">All</button>
+                <button type="button" data-tier-filter="Tier-1" class="tier-pill px-gutter-md py-gutter-xs rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tier-1</button>
+                <button type="button" data-tier-filter="Tier-2" class="tier-pill px-gutter-md py-gutter-xs rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tier-2</button>
+                <button type="button" data-tier-filter="Scrims" class="tier-pill px-gutter-md py-gutter-xs rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Scrims</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <label for="tournament-filter" class="sr-only">Filter by tournament</label>
+              <select id="tournament-filter" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface py-gutter-xs px-gutter-md focus:border-primary focus:ring-0">
+                <option value="all">All Tournaments</option>
+                <option value="BGIS 2026 Grand Finals">BGIS 2026 Grand Finals</option>
+                <option value="BMPS Spring Scrims">BMPS Spring Scrims</option>
+                <option value="Skyesports Pro League">Skyesports Pro League</option>
+                <option value="BMPS 2026 Split 1">BMPS 2026 Split 1</option>
+              </select>
+              <span id="team-count" class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">8 teams</span>
+            </div>
+          </div>
+
+          <!-- Team Comparison Table -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Team</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Tournament Participation</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant text-right whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Matches</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant text-right whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Avg Place</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant text-right whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Total Kills</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant text-right whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Total Points</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Trend (6M)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-on-surface-variant text-right whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Profile</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="team-table-body" class="divide-y divide-outline-variant">
+
+                <!-- Row 1: Team Soul -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="Team Soul" data-tag="SOUL" data-tier="Tier-1" data-tournaments="BGIS 2026 Grand Finals,BMPS 2026 Split 1,BMPS Spring Scrims" data-matches="42" data-avg-place="#3.4" data-kills="248" data-points="412" data-trend="+14%" data-trend-dir="up" data-roster="Manya (IGL),Nakul (Assaulter),Spower (Assaulter),Rony (Support)" data-spark="12,18,15,21,24,28">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-primary-container border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-on-primary-container" data-design-text-token="mono-sm">SL</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Team Soul</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">SOUL • Tier-1</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BGIS 2026 Grand Finals</span>
+                      <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">+2</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">42</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-success tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#3.4</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">248</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">412</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-success" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,19 14,14 26,16 38,10 50,7 62,3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+14%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: GodLike Esports -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="GodLike Esports" data-tag="GODL" data-tier="Tier-1" data-tournaments="BMPS Spring Scrims,BGIS 2026 Grand Finals,BMPS 2026 Split 1" data-matches="46" data-avg-place="#4.1" data-kills="262" data-points="398" data-trend="+11%" data-trend-dir="up" data-roster="Punkk (IGL),Jonathan (Assaulter),Admino (Assaulter),Simp (Support)" data-spark="14,12,18,17,22,25">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-secondary-container border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-on-secondary-container" data-design-text-token="mono-sm">GL</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">GodLike Esports</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">GODL • Tier-1</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BMPS Spring Scrims</span>
+                      <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">+2</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">46</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-success tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#4.1</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">262</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">398</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-success" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,18 14,19 26,13 38,14 50,8 62,5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+11%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Team XSpark -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="Team XSpark" data-tag="TX" data-tier="Tier-1" data-tournaments="Skyesports Pro League,BGIS 2026 Grand Finals" data-matches="38" data-avg-place="#4.6" data-kills="214" data-points="356" data-trend="+8%" data-trend-dir="up" data-roster="Shadow (IGL),Spraygod (Assaulter),Sarang (Support),Joker (Assaulter)" data-spark="15,14,16,12,18,21">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">TX</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Team XSpark</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">TX • Tier-1</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Skyesports Pro League</span>
+                      <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">+1</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">38</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#4.6</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">214</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">356</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-secondary" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,16 14,17 26,14 38,16 50,10 62,7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">+8%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Orangutan -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="Orangutan" data-tag="OG" data-tier="Tier-1" data-tournaments="BGIS 2026 Grand Finals,BMPS 2026 Split 1" data-matches="40" data-avg-place="#5.0" data-kills="198" data-points="341" data-trend="+5%" data-trend-dir="up" data-roster="Aaru (IGL),AKop (Assaulter),WizzGod (Support),Attanki (Assaulter)" data-spark="14,16,13,15,12,11">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-warning-container border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-on-warning-container" data-design-text-token="mono-sm">OG</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Orangutan</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">OG • Tier-1</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BGIS 2026 Grand Finals</span>
+                      <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">+1</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">40</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#5.0</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">198</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">341</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-secondary" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,14 14,12 26,15 38,11 50,12 62,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">+5%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Revenant Esports -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="Revenant Esports" data-tag="RNT" data-tier="Tier-1" data-tournaments="BMPS Spring Scrims,BMPS 2026 Split 1" data-matches="36" data-avg-place="#5.8" data-kills="186" data-points="318" data-trend="-3%" data-trend-dir="down" data-roster="Sensei (IGL),Fierce (Assaulter),MJ (Support),Apollo (Sniper)" data-spark="20,17,15,16,12,13">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">RNT</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Revenant Esports</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">RNT • Tier-1</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BMPS Spring Scrims</span>
+                      <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">+1</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">36</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#5.8</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">186</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">318</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-warning" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,7 14,10 26,12 38,11 50,15 62,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">-3%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 6: Carnival Gaming -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="Carnival Gaming" data-tag="CG" data-tier="Tier-1" data-tournaments="Skyesports Pro League,BMPS 2026 Split 1" data-matches="34" data-avg-place="#6.2" data-kills="172" data-points="296" data-trend="+4%" data-trend-dir="up" data-roster="Omega (IGL),Goblin (Assaulter),Hector (Support),Neyo (Assaulter)" data-spark="10,12,11,14,13,16">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-success-container border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-on-success-container" data-design-text-token="mono-sm">CG</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Carnival Gaming</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">CG • Tier-1</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Skyesports Pro League</span>
+                      <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">+1</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">34</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#6.2</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">172</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">296</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-secondary" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,17 14,15 26,16 38,13 50,14 62,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">+4%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 7: Gujarat Tigers -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="Gujarat Tigers" data-tag="GT" data-tier="Tier-2" data-tournaments="BMPS Spring Scrims,BMPS 2026 Split 1" data-matches="28" data-avg-place="#6.9" data-kills="138" data-points="234" data-trend="+6%" data-trend-dir="up" data-roster="ClutchGod (IGL),Skipz (Assaulter),Shogun (Support),Zeref (Sniper)" data-spark="9,11,10,13,14,17">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">GT</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Gujarat Tigers</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">GT • Tier-2</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BMPS Spring Scrims</span>
+                      <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">+1</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">28</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#6.9</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">138</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">234</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-success" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,18 14,16 26,17 38,14 50,12 62,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+6%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 8: Velocity Gaming -->
+                <tr class="team-row hover:bg-surface-container transition-colors duration-state-change" data-name="Velocity Gaming" data-tag="VLT" data-tier="Scrims" data-tournaments="BMPS Spring Scrims" data-matches="22" data-avg-place="#7.4" data-kills="112" data-points="188" data-trend="-5%" data-trend-dir="down" data-roster="Punk (IGL),Rexx (Assaulter),Kratos (Support),Zed (Assaulter)" data-spark="16,14,15,11,10,9">
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-9 h-9 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">VLT</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Velocity Gaming</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">VLT • Scrims</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BMPS Spring Scrims</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">22</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#7.4</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">112</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">188</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-16 h-6 text-error" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <polyline points="2,8 14,11 26,10 38,15 50,17 62,19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      </svg>
+                      <span class="font-mono text-mono-sm text-error tabular-nums" data-design-text-token="mono-sm">-5%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span data-design-text-token="label-lg">View</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+
+            <!-- Empty Filter State -->
+            <div id="empty-filter-state" hidden class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm border-t border-outline-variant">
+              <span class="material-symbols-outlined text-[24px] text-outline" aria-hidden="true">filter_list_off</span>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">No teams match the current search or filter criteria.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Team Profile Detail Slide-Over Panel -->
+  <div id="team-detail-backdrop" hidden class="fixed inset-0 z-40 bg-black/60" aria-hidden="true"></div>
+  <aside id="team-detail-drawer" hidden aria-label="Team Profile Details" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-container-lowest border-l border-outline-variant flex flex-col justify-between overflow-y-auto">
+    <div class="flex flex-col">
+      <header class="h-16 px-gutter-xl border-b border-outline-variant flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0">
+            <span id="detail-tag-badge" class="font-mono text-mono-sm text-on-primary-container font-semibold" data-design-text-token="mono-sm">SL</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">TEAM PROFILE</span>
+            <h3 id="detail-name" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Team Soul</h3>
+          </div>
+        </div>
+        <button id="team-detail-close" type="button" aria-label="Close team profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Key Stats Grid -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Matches Played</span>
+            <span id="detail-matches" class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">42</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Avg Placement</span>
+            <span id="detail-avg-place" class="font-display text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">#3.4</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Total Kills</span>
+            <span id="detail-kills" class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">248</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Total Points</span>
+            <span id="detail-points" class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">412</span>
+          </div>
+        </div>
+
+        <!-- Performance Trend Card -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Points Trend (Last 6 Matches)</span>
+            <span id="detail-trend" class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+14%</span>
+          </div>
+          <svg id="detail-spark-svg" class="w-full h-16 text-primary" viewBox="0 0 240 60" fill="none" aria-hidden="true">
+            <line x1="0" y1="15" x2="240" y2="15" stroke="#434655" stroke-dasharray="3 3" stroke-width="1"></line>
+            <line x1="0" y1="45" x2="240" y2="45" stroke="#434655" stroke-dasharray="3 3" stroke-width="1"></line>
+            <polyline id="detail-spark-line" points="8,44 52,32 96,38 140,22 184,16 232,8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+        </div>
+
+        <!-- Active Roster -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tracked Roster</span>
+            <span id="detail-tier" class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Tier-1</span>
+          </div>
+          <ul id="detail-roster-list" class="flex flex-col gap-gutter-sm"></ul>
+        </div>
+
+        <!-- Tournament Participation -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tournament Participation</span>
+          <div id="detail-tournaments-list" class="flex flex-wrap gap-gutter-xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="p-gutter-xl border-t border-outline-variant flex items-center justify-between gap-gutter-md shrink-0">
+      <a href="../match-analysis/MatchAnalysis.html" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Analyze Team Matches</span>
+      </a>
+    </footer>
+  </aside>
+
+  <!-- Add Team Slide-Over Form -->
+  <div id="add-team-backdrop" hidden class="fixed inset-0 z-40 bg-black/60" aria-hidden="true"></div>
+  <aside id="add-team-drawer" hidden aria-label="Add New Team" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-container-lowest border-l border-outline-variant flex flex-col justify-between">
+    <div class="flex flex-col">
+      <header class="h-16 px-gutter-xl border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col min-w-0">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">ROSTER ENTRY</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Add Competitive Team</h3>
+        </div>
+        <button id="add-team-close" type="button" aria-label="Close add team form" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="add-team-form" class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-team-name" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Team Name</label>
+          <input id="new-team-name" type="text" required placeholder="e.g. Blind Esports" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface placeholder:text-outline px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-team-tag" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Short Tag</label>
+            <input id="new-team-tag" type="text" maxlength="4" required placeholder="BLND" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface placeholder:text-outline px-gutter-md py-gutter-sm focus:border-primary focus:ring-0 uppercase">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-team-tier" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Competitive Tier</label>
+            <select id="new-team-tier" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+              <option value="Tier-1">Tier-1</option>
+              <option value="Tier-2">Tier-2</option>
+              <option value="Scrims">Scrims</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-team-tournament" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Primary Tournament</label>
+          <select id="new-team-tournament" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+            <option value="BGIS 2026 Grand Finals">BGIS 2026 Grand Finals</option>
+            <option value="BMPS Spring Scrims">BMPS Spring Scrims</option>
+            <option value="Skyesports Pro League">Skyesports Pro League</option>
+            <option value="BMPS 2026 Split 1">BMPS 2026 Split 1</option>
+          </select>
+        </div>
+
+        <div class="pt-gutter-md flex items-center justify-end gap-gutter-md">
+          <button id="add-team-cancel" type="button" class="px-gutter-lg py-gutter-sm rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary font-label text-label-lg transition-colors duration-state-change">Save Team</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      // Tablet/Mobile Navigation Drawer
+      const navToggle = document.getElementById('mobile-nav-toggle');
+      const navDrawer = document.getElementById('mobile-nav-drawer');
+      const navBackdrop = document.getElementById('mobile-nav-backdrop');
+      const navClose = document.getElementById('mobile-nav-close');
+
+      function openNav() {
+        navDrawer.hidden = false;
+        navBackdrop.hidden = false;
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        navDrawer.hidden = true;
+        navBackdrop.hidden = true;
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (navToggle) navToggle.addEventListener('click', openNav);
+      if (navClose) navClose.addEventListener('click', closeNav);
+      if (navBackdrop) navBackdrop.addEventListener('click', closeNav);
+
+      // Search & Filter Logic
+      const searchInput = document.getElementById('team-search');
+      const tierPills = document.querySelectorAll('.tier-pill');
+      const tournamentSelect = document.getElementById('tournament-filter');
+      const tableBody = document.getElementById('team-table-body');
+      const countEl = document.getElementById('team-count');
+      const emptyState = document.getElementById('empty-filter-state');
+
+      let activeTier = 'all';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const tournament = tournamentSelect.value;
+        const rows = tableBody.querySelectorAll('.team-row');
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const name = (row.dataset.name || '').toLowerCase();
+          const tag = (row.dataset.tag || '').toLowerCase();
+          const tier = row.dataset.tier || '';
+          const tournaments = (row.dataset.tournaments || '').toLowerCase();
+
+          const matchesSearch = !query || name.includes(query) || tag.includes(query) || tournaments.includes(query);
+          const matchesTier = activeTier === 'all' || tier === activeTier;
+          const matchesTournament = tournament === 'all' || (row.dataset.tournaments || '').includes(tournament);
+
+          const isVisible = matchesSearch && matchesTier && matchesTournament;
+          row.hidden = !isVisible;
+          if (isVisible) visibleCount += 1;
+        });
+
+        countEl.textContent = visibleCount + (visibleCount === 1 ? ' team' : ' teams');
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      tournamentSelect.addEventListener('change', applyFilters);
+
+      tierPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeTier = pill.dataset.tierFilter;
+          tierPills.forEach((p) => {
+            const isSelected = p === pill;
+            p.classList.toggle('bg-primary-container', isSelected);
+            p.classList.toggle('text-on-primary-container', isSelected);
+            p.classList.toggle('bg-surface-container', !isSelected);
+            p.classList.toggle('text-on-surface-variant', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      // Team Profile Detail Drawer
+      const detailDrawer = document.getElementById('team-detail-drawer');
+      const detailBackdrop = document.getElementById('team-detail-backdrop');
+      const detailClose = document.getElementById('team-detail-close');
+
+      function openTeamDetail(row) {
+        document.getElementById('detail-tag-badge').textContent = (row.dataset.tag || '').slice(0, 3);
+        document.getElementById('detail-name').textContent = row.dataset.name;
+        document.getElementById('detail-matches').textContent = row.dataset.matches;
+        document.getElementById('detail-avg-place').textContent = row.dataset.avgPlace;
+        document.getElementById('detail-kills').textContent = row.dataset.kills;
+        document.getElementById('detail-points').textContent = row.dataset.points;
+        document.getElementById('detail-tier').textContent = row.dataset.tier;
+
+        const trendEl = document.getElementById('detail-trend');
+        trendEl.textContent = row.dataset.trend;
+        trendEl.className = 'font-mono text-mono-sm tabular-nums ' + (row.dataset.trendDir === 'down' ? 'text-warning' : 'text-success');
+
+        const sparkRaw = (row.dataset.spark || '10,12,14,16,18,20').split(',').map(Number);
+        const maxVal = Math.max.apply(null, sparkRaw.concat([1]));
+        const minVal = Math.min.apply(null, sparkRaw);
+        const span = Math.max(maxVal - minVal, 1);
+        const pts = sparkRaw.map((val, idx) => {
+          const x = 8 + idx * 44;
+          const y = 52 - ((val - minVal) / span) * 44;
+          return x + ',' + Math.round(y);
+        }).join(' ');
+        document.getElementById('detail-spark-line').setAttribute('points', pts);
+
+        const rosterList = document.getElementById('detail-roster-list');
+        rosterList.innerHTML = '';
+        (row.dataset.roster || '').split(',').forEach((member) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between py-gutter-xs border-b border-outline-variant last:border-b-0';
+          const parts = member.trim().split('(');
+          const playerName = (parts[0] || '').trim();
+          const roleName = (parts[1] || '').replace(')', '').trim();
+          li.innerHTML = '<span class="font-label text-label-md text-on-surface">' + playerName + '</span><span class="font-mono text-mono-sm text-outline">' + roleName + '</span>';
+          rosterList.appendChild(li);
+        });
+
+        const tournList = document.getElementById('detail-tournaments-list');
+        tournList.innerHTML = '';
+        (row.dataset.tournaments || '').split(',').forEach((t) => {
+          const spanEl = document.createElement('span');
+          spanEl.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm';
+          spanEl.textContent = t.trim();
+          tournList.appendChild(spanEl);
+        });
+
+        detailDrawer.hidden = false;
+        detailBackdrop.hidden = false;
+      }
+
+      function closeTeamDetail() {
+        detailDrawer.hidden = true;
+        detailBackdrop.hidden = true;
+      }
+
+      tableBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('.open-team-btn');
+        if (!btn) return;
+        const row = btn.closest('.team-row');
+        if (row) openTeamDetail(row);
+      });
+
+      if (detailClose) detailClose.addEventListener('click', closeTeamDetail);
+      if (detailBackdrop) detailBackdrop.addEventListener('click', closeTeamDetail);
+
+      // Add Team Drawer
+      const addTeamBtn = document.getElementById('add-team-btn');
+      const addTeamDrawer = document.getElementById('add-team-drawer');
+      const addTeamBackdrop = document.getElementById('add-team-backdrop');
+      const addTeamClose = document.getElementById('add-team-close');
+      const addTeamCancel = document.getElementById('add-team-cancel');
+      const addTeamForm = document.getElementById('add-team-form');
+
+      function openAddTeam() {
+        addTeamDrawer.hidden = false;
+        addTeamBackdrop.hidden = false;
+      }
+      function closeAddTeam() {
+        addTeamDrawer.hidden = true;
+        addTeamBackdrop.hidden = true;
+      }
+
+      if (addTeamBtn) addTeamBtn.addEventListener('click', openAddTeam);
+      if (addTeamClose) addTeamClose.addEventListener('click', closeAddTeam);
+      if (addTeamCancel) addTeamCancel.addEventListener('click', closeAddTeam);
+      if (addTeamBackdrop) addTeamBackdrop.addEventListener('click', closeAddTeam);
+
+      if (addTeamForm) {
+        addTeamForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('new-team-name').value.trim();
+          const tag = document.getElementById('new-team-tag').value.trim().toUpperCase();
+          const tier = document.getElementById('new-team-tier').value;
+          const tourn = document.getElementById('new-team-tournament').value;
+          if (!name || !tag) return;
+
+          const tr = document.createElement('tr');
+          tr.className = 'team-row hover:bg-surface-container transition-colors duration-state-change';
+          tr.dataset.name = name;
+          tr.dataset.tag = tag;
+          tr.dataset.tier = tier;
+          tr.dataset.tournaments = tourn;
+          tr.dataset.matches = '0';
+          tr.dataset.avgPlace = '—';
+          tr.dataset.kills = '0';
+          tr.dataset.points = '0';
+          tr.dataset.trend = '0%';
+          tr.dataset.trendDir = 'up';
+          tr.dataset.roster = 'Roster Pending (IGL)';
+          tr.dataset.spark = '10,10,10,10,10,10';
+
+          tr.innerHTML =
+            '<td class="px-gutter-md py-gutter-md whitespace-nowrap">' +
+              '<div class="flex items-center gap-gutter-md">' +
+                '<div class="w-9 h-9 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">' +
+                  '<span class="font-mono text-mono-sm text-primary font-semibold">' + tag.slice(0, 3) + '</span>' +
+                '</div>' +
+                '<div class="flex flex-col">' +
+                  '<span class="font-label text-label-lg text-on-surface">' + name + '</span>' +
+                  '<span class="font-label text-label-sm text-outline">' + tag + ' • ' + tier + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-gutter-md py-gutter-md whitespace-nowrap"><span class="font-body text-body-sm text-on-surface-variant">' + tourn + '</span></td>' +
+            '<td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap"><span class="font-mono text-mono-sm">0</span></td>' +
+            '<td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap"><span class="font-mono text-mono-sm">—</span></td>' +
+            '<td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap"><span class="font-mono text-mono-sm">0</span></td>' +
+            '<td class="px-gutter-md py-gutter-md text-right text-on-surface tabular-nums whitespace-nowrap"><span class="font-mono text-mono-sm font-semibold text-primary">0</span></td>' +
+            '<td class="px-gutter-md py-gutter-md whitespace-nowrap"><span class="font-mono text-mono-sm text-outline">New</span></td>' +
+            '<td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><button type="button" class="open-team-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline"><span>View</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></button></td>';
+
+          tableBody.prepend(tr);
+          addTeamForm.reset();
+          closeAddTeam();
+          applyFilters();
+        });
+      }
+
+      // Deep-link support (?action=add or ?team=...)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('action') === 'add') {
+        openAddTeam();
+      }
+      const targetTeam = (params.get('team') || '').trim().toLowerCase();
+      if (targetTeam) {
+        const teamRow = Array.from(tableBody.querySelectorAll('.team-row')).find((r) =>
+          (r.dataset.name || '').toLowerCase().includes(targetTeam)
+        );
+        if (teamRow) openTeamDetail(teamRow);
+      }
+    })();
+  </script>
+
+
+</body></html>

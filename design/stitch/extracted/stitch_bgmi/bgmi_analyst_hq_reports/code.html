@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — BGMI Analyst HQ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#00424E',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#101418',
+        'on-background': '#E1E2E9',
+        'surface': '#101418',
+        'surface-dim': '#101418',
+        'surface-bright': '#36393F',
+        'surface-container-lowest': '#0B0E13',
+        'surface-container-low': '#191C21',
+        'surface-container': '#1D2025',
+        'surface-container-high': '#272A2F',
+        'surface-container-highest': '#32353A',
+        'on-surface': '#E1E2E9',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2E9',
+        'inverse-on-surface': '#2E3036',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Left Sidebar (Desktop & Laptop: lg+) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-primary-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="7"></circle>
+              <line x1="12" y1="2" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="22" y2="12"></line>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">BGMI Analyst HQ</span>
+            <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">LOCAL WORKSPACE</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../tournaments/Tournaments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tournaments</span>
+          </a>
+          <a href="../teams/Teams.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Teams</span>
+          </a>
+          <a href="../match-analysis/MatchAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Match Analysis</span>
+          </a>
+          <a href="../tactical-map/TacticalMap.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tactical Map</span>
+          </a>
+          <a href="../player-analysis/PlayerAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Player Analysis</span>
+          </a>
+          <a href="#reports" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Local-First Status -->
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">SQLite Local Store</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">UI Preview • Sample Data</span>
+      </div>
+    </aside>
+
+    <!-- Tablet/Mobile Slide-Over Navigation Drawer (< lg) -->
+    <div id="mobile-nav-backdrop" hidden class="fixed inset-0 z-40 bg-black/60 lg:hidden" aria-hidden="true"></div>
+    <aside id="mobile-nav-drawer" hidden aria-label="Mobile Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between lg:hidden">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-on-primary-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="7"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">BGMI Analyst HQ</span>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">LOCAL WORKSPACE</span>
+            </div>
+          </div>
+          <button id="mobile-nav-close" type="button" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Tablet Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../tournaments/Tournaments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tournaments</span>
+          </a>
+          <a href="../teams/Teams.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Teams</span>
+          </a>
+          <a href="../match-analysis/MatchAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Match Analysis</span>
+          </a>
+          <a href="../tactical-map/TacticalMap.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tactical Map</span>
+          </a>
+          <a href="../player-analysis/PlayerAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Player Analysis</span>
+          </a>
+          <a href="#reports" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">SQLite Local Store</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">UI Preview • Sample Data</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (Reusable App Shell) -->
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Reports</h1>
+          <span class="hidden xl:inline-flex px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Illustrative Sample Dataset</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md lg:gap-gutter-lg shrink-0">
+          <!-- Global Search -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-48 md:w-64 xl:w-80 bg-surface-container-low border border-outline-variant rounded focus-within:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-outline pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Global search" placeholder="Search matches, teams, players..." class="w-full bg-transparent border-0 text-body-sm text-on-surface placeholder:text-outline focus:ring-0 py-gutter-sm px-gutter-sm">
+            <span class="hidden md:inline font-mono text-mono-sm text-outline pr-gutter-md" data-design-text-token="mono-sm">⌘K</span>
+          </form>
+
+          <!-- Notification Trigger -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-secondary"></span>
+          </button>
+
+          <!-- Analyst Profile -->
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-outline-variant shrink-0">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">AK</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-tight" data-design-text-token="label-lg">Aarav Kapoor</span>
+              <span class="font-label text-label-sm text-outline leading-tight" data-design-text-token="label-sm">Lead Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Workspace -->
+      <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Page Header & Excel Export Action -->
+        <section aria-labelledby="reports-heading" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="reports-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Analytical Reports &amp; Exports</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Generate structured match, team, player, and tournament summaries for coaching reviews.</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span id="export-status-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Preview Ready</span>
+            <button id="export-excel-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Export Excel</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Report Category Tabs + Multi-Dimensional Filters -->
+        <section aria-label="Report Scope and Filters" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <!-- Report Type Tabs -->
+          <div class="flex flex-wrap items-center gap-gutter-xs border-b border-outline-variant pb-gutter-md" role="tablist" aria-label="Report Type">
+            <button type="button" role="tab" aria-selected="true" data-report-type="match" class="report-tab px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">Match Reports</button>
+            <button type="button" role="tab" aria-selected="false" data-report-type="team" class="report-tab px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Team Performance</button>
+            <button type="button" role="tab" aria-selected="false" data-report-type="player" class="report-tab px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Player Performance</button>
+            <button type="button" role="tab" aria-selected="false" data-report-type="tournament" class="report-tab px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Tournament Summaries</button>
+          </div>
+
+          <!-- 5-Field Filter Grid: Tournament, Team, Player, Map, Date -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-tournament" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Tournament</label>
+              <select id="filter-tournament" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface py-gutter-xs pl-gutter-md pr-8 focus:border-primary focus:ring-0">
+                <option value="all">All Tournaments</option>
+                <option value="BGIS 2026 Grand Finals">BGIS 2026 Grand Finals</option>
+                <option value="BMPS Spring Scrims">BMPS Spring Scrims</option>
+                <option value="Skyesports Pro League">Skyesports Pro League</option>
+                <option value="BMPS 2026 Split 1">BMPS 2026 Split 1</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-team" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Team</label>
+              <select id="filter-team" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface py-gutter-xs pl-gutter-md pr-8 focus:border-primary focus:ring-0">
+                <option value="all">All Teams</option>
+                <option value="Team Soul">Team Soul</option>
+                <option value="GodLike Esports">GodLike Esports</option>
+                <option value="Team XSpark">Team XSpark</option>
+                <option value="Orangutan">Orangutan</option>
+                <option value="Revenant Esports">Revenant Esports</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-player" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Player</label>
+              <select id="filter-player" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface py-gutter-xs pl-gutter-md pr-8 focus:border-primary focus:ring-0">
+                <option value="all">All Players</option>
+                <option value="Jonathan">Jonathan</option>
+                <option value="Spower">Spower</option>
+                <option value="Nakul">Nakul</option>
+                <option value="Spraygod">Spraygod</option>
+                <option value="AKop">AKop</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-map" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Map</label>
+              <select id="filter-map" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface py-gutter-xs pl-gutter-md pr-8 focus:border-primary focus:ring-0">
+                <option value="all">All Maps</option>
+                <option value="Erangel">Erangel</option>
+                <option value="Miramar">Miramar</option>
+                <option value="Sanhok">Sanhok</option>
+                <option value="Vikendi">Vikendi</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-date" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Date</label>
+              <input id="filter-date" type="date" value="2026-12-19" class="bg-surface-container border border-outline-variant rounded text-body-sm text-on-surface font-mono tabular-nums py-gutter-xs px-gutter-md focus:border-primary focus:ring-0">
+            </div>
+          </div>
+        </section>
+
+        <!-- Report Preview Workspace -->
+        <section aria-labelledby="preview-title" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-xl">
+
+          <!-- Report Preview Header -->
+          <header class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">REPORT PREVIEW • ILLUSTRATIVE SAMPLE</span>
+              <h3 id="preview-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Match Performance Report</h3>
+              <p id="preview-subtitle" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Scope: All Tournaments • All Teams • All Maps</p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span id="preview-record-count" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">6 records</span>
+            </div>
+          </header>
+
+          <!-- Analytical Charts Grid (2 compact charts) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <!-- Chart 1: Points Breakdown -->
+            <article class="bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Points Composition (Placement vs Kills)</span>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-outline" data-design-text-token="label-sm"><span class="w-2 h-2 rounded-sm bg-primary inline-block"></span>Place</span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-outline" data-design-text-token="label-sm"><span class="w-2 h-2 rounded-sm bg-secondary inline-block"></span>Kills</span>
+                </div>
+              </header>
+              <svg class="w-full h-36" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+                <line x1="20" y1="20" x2="400" y2="20" stroke="#434655" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="20" y1="60" x2="400" y2="60" stroke="#434655" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="20" y1="100" x2="400" y2="100" stroke="#434655" stroke-width="1"></line>
+                <!-- Bars -->
+                <rect x="42" y="45" width="20" height="55" rx="2" fill="#B4C5FF"></rect>
+                <rect x="66" y="32" width="20" height="68" rx="2" fill="#4CD7F6"></rect>
+                <rect x="116" y="55" width="20" height="45" rx="2" fill="#B4C5FF"></rect>
+                <rect x="140" y="38" width="20" height="62" rx="2" fill="#4CD7F6"></rect>
+                <rect x="190" y="60" width="20" height="40" rx="2" fill="#B4C5FF"></rect>
+                <rect x="214" y="48" width="20" height="52" rx="2" fill="#4CD7F6"></rect>
+                <rect x="264" y="65" width="20" height="35" rx="2" fill="#B4C5FF"></rect>
+                <rect x="288" y="52" width="20" height="48" rx="2" fill="#4CD7F6"></rect>
+                <rect x="338" y="72" width="20" height="28" rx="2" fill="#B4C5FF"></rect>
+                <rect x="362" y="60" width="20" height="40" rx="2" fill="#4CD7F6"></rect>
+                <text x="64" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">SOUL</text>
+                <text x="138" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">GODL</text>
+                <text x="212" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">TX</text>
+                <text x="286" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">OG</text>
+                <text x="360" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">RNT</text>
+              </svg>
+            </article>
+
+            <!-- Chart 2: Placement Consistency Trend -->
+            <article class="bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Average Placement Trend</span>
+                <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Top-5 Rate: 68%</span>
+              </header>
+              <svg class="w-full h-36" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+                <line x1="20" y1="20" x2="400" y2="20" stroke="#434655" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="20" y1="60" x2="400" y2="60" stroke="#434655" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="20" y1="100" x2="400" y2="100" stroke="#434655" stroke-width="1"></line>
+                <polyline points="35,76 105,62 175,68 245,44 315,38 385,26" stroke="#4EDEA3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="35" cy="76" r="3.5" fill="#4EDEA3"></circle>
+                <circle cx="105" cy="62" r="3.5" fill="#4EDEA3"></circle>
+                <circle cx="175" cy="68" r="3.5" fill="#4EDEA3"></circle>
+                <circle cx="245" cy="44" r="3.5" fill="#4EDEA3"></circle>
+                <circle cx="315" cy="38" r="3.5" fill="#4EDEA3"></circle>
+                <circle cx="385" cy="26" r="3.5" fill="#4EDEA3"></circle>
+                <text x="35" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">M9</text>
+                <text x="105" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">M10</text>
+                <text x="175" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">M11</text>
+                <text x="245" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">M12</text>
+                <text x="315" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">M13</text>
+                <text x="385" y="114" text-anchor="middle" fill="#8D90A0" font-family="Source Code Pro, monospace" font-size="10">M14</text>
+              </svg>
+            </article>
+          </div>
+
+          <!-- Summary Table -->
+          <div class="w-full overflow-x-auto border border-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead id="report-table-head" class="bg-surface-container border-b border-outline-variant"></thead>
+              <tbody id="report-table-body" class="divide-y divide-outline-variant bg-surface-container-lowest"></tbody>
+            </table>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Tablet/Mobile Navigation Drawer
+      const navToggle = document.getElementById('mobile-nav-toggle');
+      const navDrawer = document.getElementById('mobile-nav-drawer');
+      const navBackdrop = document.getElementById('mobile-nav-backdrop');
+      const navClose = document.getElementById('mobile-nav-close');
+
+      function openNav() {
+        navDrawer.hidden = false;
+        navBackdrop.hidden = false;
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        navDrawer.hidden = true;
+        navBackdrop.hidden = true;
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (navToggle) navToggle.addEventListener('click', openNav);
+      if (navClose) navClose.addEventListener('click', closeNav);
+      if (navBackdrop) navBackdrop.addEventListener('click', closeNav);
+
+      const reportDatasets = {
+        match: {
+          title: 'Match Performance Report',
+          columns: ['Match', 'Tournament', 'Map', 'Team', 'Place', 'Kills', 'Points'],
+          rows: [
+            { col0: 'M14', col1: 'BGIS 2026 Grand Finals', col2: 'Erangel', col3: 'Team Soul', col4: '#2', col5: '11', col6: '17', tournament: 'BGIS 2026 Grand Finals', team: 'Team Soul', map: 'Erangel', player: 'Spower' },
+            { col0: 'M14', col1: 'BGIS 2026 Grand Finals', col2: 'Erangel', col3: 'GodLike Esports', col4: '#1', col5: '9', col6: '19', tournament: 'BGIS 2026 Grand Finals', team: 'GodLike Esports', map: 'Erangel', player: 'Jonathan' },
+            { col0: 'M13', col1: 'BGIS 2026 Grand Finals', col2: 'Miramar', col3: 'Team Soul', col4: '#1', col5: '10', col6: '20', tournament: 'BGIS 2026 Grand Finals', team: 'Team Soul', map: 'Miramar', player: 'Nakul' },
+            { col0: 'M12', col1: 'BMPS Spring Scrims', col2: 'Sanhok', col3: 'Team XSpark', col4: '#2', col5: '8', col6: '14', tournament: 'BMPS Spring Scrims', team: 'Team XSpark', map: 'Sanhok', player: 'Spraygod' },
+            { col0: 'M11', col1: 'Skyesports Pro League', col2: 'Vikendi', col3: 'Orangutan', col4: '#3', col5: '7', col6: '12', tournament: 'Skyesports Pro League', team: 'Orangutan', map: 'Vikendi', player: 'AKop' },
+            { col0: 'M10', col1: 'BMPS 2026 Split 1', col2: 'Erangel', col3: 'Revenant Esports', col4: '#5', col5: '6', col6: '9', tournament: 'BMPS 2026 Split 1', team: 'Revenant Esports', map: 'Erangel', player: 'all' }
+          ]
+        },
+        team: {
+          title: 'Team Performance Summary Report',
+          columns: ['Team', 'Tournament', 'Matches', 'Avg Place', 'Total Kills', 'Total Points', 'Trend'],
+          rows: [
+            { col0: 'Team Soul', col1: 'BGIS 2026 Grand Finals', col2: '42', col3: '#3.4', col4: '248', col5: '412', col6: '+14%', tournament: 'BGIS 2026 Grand Finals', team: 'Team Soul', map: 'all', player: 'Spower' },
+            { col0: 'GodLike Esports', col1: 'BMPS Spring Scrims', col2: '46', col3: '#4.1', col4: '262', col5: '398', col6: '+11%', tournament: 'BMPS Spring Scrims', team: 'GodLike Esports', map: 'all', player: 'Jonathan' },
+            { col0: 'Team XSpark', col1: 'Skyesports Pro League', col2: '38', col3: '#4.6', col4: '214', col5: '356', col6: '+8%', tournament: 'Skyesports Pro League', team: 'Team XSpark', map: 'all', player: 'Spraygod' },
+            { col0: 'Orangutan', col1: 'BGIS 2026 Grand Finals', col2: '40', col3: '#5.0', col4: '198', col5: '341', col6: '+5%', tournament: 'BGIS 2026 Grand Finals', team: 'Orangutan', map: 'all', player: 'AKop' },
+            { col0: 'Revenant Esports', col1: 'BMPS 2026 Split 1', col2: '36', col3: '#5.8', col4: '186', col5: '318', col6: '-3%', tournament: 'BMPS 2026 Split 1', team: 'Revenant Esports', map: 'all', player: 'all' }
+          ]
+        },
+        player: {
+          title: 'Player Performance Report',
+          columns: ['Player', 'Team', 'Role', 'Matches', 'Total Kills', 'Avg Kills', 'Avg Damage'],
+          rows: [
+            { col0: 'Jonathan', col1: 'GodLike Esports', col2: 'Assaulter', col3: '46', col4: '114', col5: '2.48', col6: '482', tournament: 'all', team: 'GodLike Esports', map: 'all', player: 'Jonathan' },
+            { col0: 'Spower', col1: 'Team Soul', col2: 'Assaulter', col3: '42', col4: '103', col5: '2.45', col6: '468', tournament: 'all', team: 'Team Soul', map: 'all', player: 'Spower' },
+            { col0: 'Nakul', col1: 'Team Soul', col2: 'Assaulter', col3: '42', col4: '92', col5: '2.19', col6: '430', tournament: 'all', team: 'Team Soul', map: 'all', player: 'Nakul' },
+            { col0: 'Spraygod', col1: 'Team XSpark', col2: 'Assaulter', col3: '38', col4: '86', col5: '2.26', col6: '442', tournament: 'all', team: 'Team XSpark', map: 'all', player: 'Spraygod' },
+            { col0: 'AKop', col1: 'Orangutan', col2: 'Assaulter', col3: '40', col4: '84', col5: '2.10', col6: '418', tournament: 'all', team: 'Orangutan', map: 'all', player: 'AKop' }
+          ]
+        },
+        tournament: {
+          title: 'Tournament Summary Report',
+          columns: ['Tournament', 'Season', 'Status', 'Teams', 'Matches', 'Leader', 'Top Score'],
+          rows: [
+            { col0: 'BGIS 2026 Grand Finals', col1: '2026 Split 2', col2: 'Active', col3: '16', col4: '48', col5: 'Team Soul', col6: '184 pts', tournament: 'BGIS 2026 Grand Finals', team: 'Team Soul', map: 'all', player: 'all' },
+            { col0: 'BMPS Spring Scrims', col1: '2026 Split 2', col2: 'Active', col3: '24', col4: '72', col5: 'GodLike Esports', col6: '218 pts', tournament: 'BMPS Spring Scrims', team: 'GodLike Esports', map: 'all', player: 'all' },
+            { col0: 'Skyesports Pro League', col1: '2026 Split 2', col2: 'Active', col3: '16', col4: '36', col5: 'Team XSpark', col6: '142 pts', tournament: 'Skyesports Pro League', team: 'Team XSpark', map: 'all', player: 'all' },
+            { col0: 'BMPS 2026 Split 1', col1: '2026 Split 1', col2: 'Completed', col3: '32', col4: '96', col5: 'Team Soul', col6: '248 pts', tournament: 'BMPS 2026 Split 1', team: 'Team Soul', map: 'all', player: 'all' }
+          ]
+        }
+      };
+
+      let activeType = 'match';
+
+      const fTournament = document.getElementById('filter-tournament');
+      const fTeam = document.getElementById('filter-team');
+      const fPlayer = document.getElementById('filter-player');
+      const fMap = document.getElementById('filter-map');
+      const fDate = document.getElementById('filter-date');
+
+      const previewTitle = document.getElementById('preview-title');
+      const previewSubtitle = document.getElementById('preview-subtitle');
+      const previewCount = document.getElementById('preview-record-count');
+      const tableHead = document.getElementById('report-table-head');
+      const tableBody = document.getElementById('report-table-body');
+
+      function renderReport() {
+        const ds = reportDatasets[activeType];
+        const tVal = fTournament.value;
+        const teamVal = fTeam.value;
+        const pVal = fPlayer.value;
+        const mVal = fMap.value;
+
+        previewTitle.textContent = ds.title;
+        previewSubtitle.textContent =
+          'Scope: ' +
+          (tVal === 'all' ? 'All Tournaments' : tVal) + ' • ' +
+          (teamVal === 'all' ? 'All Teams' : teamVal) + ' • ' +
+          (mVal === 'all' ? 'All Maps' : mVal) + ' • ' +
+          (fDate.value || '2026-12-19');
+
+        tableHead.innerHTML = '<tr>' + ds.columns.map((col, idx) => {
+          const align = idx >= 4 ? 'text-right' : '';
+          return '<th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap ' + align + '">' + col + '</th>';
+        }).join('') + '</tr>';
+
+        const filtered = ds.rows.filter((r) => {
+          const okT = tVal === 'all' || r.tournament === 'all' || r.tournament === tVal;
+          const okTeam = teamVal === 'all' || r.team === 'all' || r.team === teamVal;
+          const okP = pVal === 'all' || r.player === 'all' || r.player === pVal;
+          const okM = mVal === 'all' || r.map === 'all' || r.map === mVal;
+          return okT && okTeam && okP && okM;
+        });
+
+        previewCount.textContent = filtered.length + (filtered.length === 1 ? ' record' : ' records');
+        tableBody.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td colspan="7" class="px-gutter-md py-gutter-xl text-center font-body text-body-sm text-on-surface-variant">No records match the selected filters.</td>';
+          tableBody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach((r) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container transition-colors duration-state-change';
+          tr.innerHTML =
+            '<td class="px-gutter-md py-gutter-md font-label text-label-lg text-on-surface whitespace-nowrap">' + r.col0 + '</td>' +
+            '<td class="px-gutter-md py-gutter-md font-body text-body-sm text-on-surface-variant whitespace-nowrap">' + r.col1 + '</td>' +
+            '<td class="px-gutter-md py-gutter-md font-body text-body-sm text-on-surface-variant whitespace-nowrap">' + r.col2 + '</td>' +
+            '<td class="px-gutter-md py-gutter-md font-body text-body-sm text-on-surface whitespace-nowrap">' + r.col3 + '</td>' +
+            '<td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap">' + r.col4 + '</td>' +
+            '<td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-secondary text-right tabular-nums whitespace-nowrap">' + r.col5 + '</td>' +
+            '<td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-primary text-right tabular-nums whitespace-nowrap">' + r.col6 + '</td>';
+          tableBody.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll('.report-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeType = tab.dataset.reportType;
+          document.querySelectorAll('.report-tab').forEach((t) => {
+            const sel = t === tab;
+            t.setAttribute('aria-selected', String(sel));
+            t.classList.toggle('bg-primary-container', sel);
+            t.classList.toggle('text-on-primary-container', sel);
+            t.classList.toggle('bg-surface-container', !sel);
+            t.classList.toggle('text-on-surface-variant', !sel);
+          });
+          renderReport();
+        });
+      });
+
+      [fTournament, fTeam, fPlayer, fMap, fDate].forEach((el) => {
+        el.addEventListener('change', renderReport);
+      });
+
+      // Excel Export UI Feedback (UI-only preview)
+      const exportBtn = document.getElementById('export-excel-btn');
+      const exportBadge = document.getElementById('export-status-badge');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          exportBadge.textContent = 'Excel Sheet Prepared (.xlsx)';
+          exportBadge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm';
+        });
+      }
+
+      renderReport();
+    })();
+  </script>
+
+
+</body></html>

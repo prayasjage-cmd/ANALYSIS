@@ -1,6 +1,6 @@
 import { createApp } from './app.js';
 import { ConfigValidationError, loadConfig } from './config/env.js';
-import { createDatabaseProvider } from './database/index.js';
+import { createDatabaseProvider, DatabaseManager } from './database/index.js';
 
 function main(): void {
   let config;
@@ -14,19 +14,38 @@ function main(): void {
     throw error;
   }
 
-  const database = createDatabaseProvider();
-  const dbStatus = database.getStatus();
-  const app = createApp({ config, database });
+  const provider = createDatabaseProvider();
+  const dbManager = new DatabaseManager(provider, config.DATABASE_PATH);
+
+  let dbInit;
+  try {
+    dbInit = dbManager.initialize();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`[${config.APP_NAME}] Database initialization failed: ${message}`);
+    process.exit(1);
+  }
+
+  const databaseFacade = {
+    driver: provider.driver,
+    experimental: provider.experimental,
+    open: (dbPath: string) => provider.open(dbPath),
+    getStatus: () => dbManager.getStatus(),
+  };
+
+  const app = createApp({ config, database: databaseFacade });
 
   const server = app.listen(config.PORT, config.HOST, () => {
     console.log(
       `[${config.APP_NAME}] API listening on http://${config.HOST}:${config.PORT} ` +
-        `(env=${config.NODE_ENV}, db=${dbStatus.driver}:${dbStatus.status})`,
+        `(env=${config.NODE_ENV}, db=${dbInit.status.driver}:${dbInit.status.status}, ` +
+        `migrations=${dbInit.migrations.totalApplied}, maps=${dbInit.seed.totalMaps})`,
     );
   });
 
   server.on('error', (error: NodeJS.ErrnoException) => {
     console.error(`[${config.APP_NAME}] Server failed to bind:`, error.message);
+    dbManager.close();
     process.exit(1);
   });
 
@@ -38,12 +57,14 @@ function main(): void {
 
     const forceTimer = setTimeout(() => {
       console.error(`[${config.APP_NAME}] Forced exit after shutdown timeout.`);
+      dbManager.close();
       process.exit(1);
     }, 5000);
     forceTimer.unref();
 
     server.close((err) => {
       clearTimeout(forceTimer);
+      dbManager.close();
       if (err) {
         console.error(`[${config.APP_NAME}] Error during server close:`, err.message);
         process.exit(1);

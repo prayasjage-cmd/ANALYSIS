@@ -54,7 +54,11 @@ React 19 + TypeScript + Vite client:
 
 ## 5. Local Database & Future Migration Strategy
 
-- Phase 1 selected **`better-sqlite3` `13.2.0`** after real verification under Node.js `v26.13.0` (`win32 x64`, ABI `147`), returning SQLite `3.54.1`.
-- Built-in **`node:sqlite`** (SQLite `3.54.0`) was also verified as a viable fallback.
-- To switch drivers later, implement `DatabaseProvider` / `DatabaseConnection` for the target driver and swap the instantiation inside `backend/src/database/index.ts`. No route or service changes are required.
-- No domain tables exist yet. Future schema migrations belong under `database/migrations/` as ordered, versioned `.sql` files, kept strictly separate from runtime database files under `storage/data/` (gitignored).
+- Phase 1 selected **`better-sqlite3` `13.2.0`** after real verification under Node.js `v26.13.0` (`win32 x64`, ABI `147`), returning SQLite `3.54.1`. Built-in **`node:sqlite`** (SQLite `3.54.0`) was verified as a fallback.
+- Phase 3 implemented the foundational SQLite architecture (see [DATABASE_DESIGN.md](DATABASE_DESIGN.md)):
+  - Central `DatabaseManager` managing one connection per process (`foreign_keys = ON`, `journal_mode = WAL`, `synchronous = NORMAL`, `busy_timeout = 5000`, `SAVEPOINT`-safe `transaction()`).
+  - Forward-only checksummed migration runner (`backend/src/database/migrator.ts`) executing `database/migrations/001_initial_schema.sql` (8 foundational tables + `schema_migrations`).
+  - Idempotent canonical 9-map seeder (`backend/src/database/seeder.ts`) with zero fictional domain records.
+  - Typed repositories (`backend/src/database/repositories.ts`) validated by shared Zod 4 schemas (`shared/src/schemas/entities.ts`).
+  - Runtime database path resolves to `storage/data/bgmi_analyst_hq.sqlite` (gitignored, never in `frontend/public`).
+- To switch drivers later, implement `DatabaseProvider` / `DatabaseConnection` for the target driver and swap the instantiation inside `backend/src/database/index.ts`. No route, service, or repository changes are required.

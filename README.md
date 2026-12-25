@@ -2,7 +2,7 @@
 
 A professional, **local-first** BGMI/PUBG esports analysis workstation running directly on Windows 11.
 
-> **Current Status:** Phase 2 — Stitch Design Integration is implemented (`npm run dev` serves all 8 Stitch screens on `http://127.0.0.1:5173` backed by the Phase 1 API on `http://127.0.0.1:3001`). Database CRUD, exports, and map editing remain deferred to later phases.
+> **Current Status:** Phase 3 — Database Architecture is implemented (`001_initial_schema.sql`, checksummed migration runner, idempotent 9-map seed, shared Zod 4 entity schemas, typed repositories, and centralized `DatabaseManager` with WAL + foreign keys). Full domain CRUD APIs, exports, and map editing remain deferred to later phases. See [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md).
 
 ## Architecture Overview
 

@@ -62,19 +62,20 @@ describe('Phase 3 — SQLite Database Architecture', () => {
       const conn = provider.open(dbPath);
       try {
         const first = runMigrations(conn);
-        expect(first.applied).toEqual(['001_initial_schema']);
+        expect(first.applied).toEqual(['001_initial_schema', '002_tournament_archival']);
         expect(first.skipped).toEqual([]);
-        expect(first.totalApplied).toBe(1);
+        expect(first.totalApplied).toBe(2);
 
         const history = getAppliedMigrations(conn);
-        expect(history).toHaveLength(1);
+        expect(history).toHaveLength(2);
         expect(history[0]?.version).toBe('001_initial_schema');
+        expect(history[1]?.version).toBe('002_tournament_archival');
         expect(history[0]?.checksum).toMatch(/^[a-f0-9]{64}$/);
 
         const second = runMigrations(conn);
         expect(second.applied).toEqual([]);
-        expect(second.skipped).toEqual(['001_initial_schema']);
-        expect(second.totalApplied).toBe(1);
+        expect(second.skipped).toEqual(['001_initial_schema', '002_tournament_archival']);
+        expect(second.totalApplied).toBe(2);
       } finally {
         conn.close();
       }
@@ -101,7 +102,7 @@ describe('Phase 3 — SQLite Database Architecture', () => {
       const migDir = join(tempDir, 'bad-migrations');
       cpSync(resolveMigrationsDir(), migDir, { recursive: true });
       writeFileSync(
-        join(migDir, '002_broken.sql'),
+        join(migDir, '003_broken.sql'),
         'CREATE TABLE should_rollback (id TEXT PRIMARY KEY);\nINVALID SQL STATEMENT;\n',
         'utf8',
       );
@@ -113,7 +114,10 @@ describe('Phase 3 — SQLite Database Architecture', () => {
           "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'should_rollback'",
         );
         expect(row).toBeUndefined();
-        expect(getAppliedMigrations(conn).map((m) => m.version)).toEqual(['001_initial_schema']);
+        expect(getAppliedMigrations(conn).map((m) => m.version)).toEqual([
+          '001_initial_schema',
+          '002_tournament_archival',
+        ]);
       } finally {
         conn.close();
       }
@@ -132,14 +136,14 @@ describe('Phase 3 — SQLite Database Architecture', () => {
         );
 
         writeFileSync(
-          join(migDir, '002_add_notes_table.sql'),
+          join(migDir, '003_add_notes_table.sql'),
           'CREATE TABLE test_extension (id TEXT PRIMARY KEY, tournament_id TEXT REFERENCES tournaments(id));\n',
           'utf8',
         );
 
         const next = runMigrations(conn, migDir);
-        expect(next.applied).toEqual(['002_add_notes_table']);
-        expect(next.skipped).toEqual(['001_initial_schema']);
+        expect(next.applied).toEqual(['003_add_notes_table']);
+        expect(next.skipped).toEqual(['001_initial_schema', '002_tournament_archival']);
 
         const tournament = conn.get<{ name: string }>(
           "SELECT name FROM tournaments WHERE id = 't1'",

@@ -7,10 +7,12 @@ import {
   type SystemInfoResponse,
 } from '@bgmi/shared';
 import type { DatabaseProvider } from '../database/types.js';
+import type { TournamentRepository } from '../database/repositories.js';
 
 export interface SystemServiceDeps {
   readonly config: ServerEnv;
   readonly database: DatabaseProvider;
+  readonly tournaments?: TournamentRepository;
 }
 
 export function getHealthResponse(config: ServerEnv): HealthResponse {

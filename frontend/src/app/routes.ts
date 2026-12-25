@@ -22,7 +22,7 @@ export const APP_ROUTES: readonly RouteMeta[] = [
     path: '/tournaments',
     label: 'Tournaments',
     topbarTitle: 'Tournaments',
-    datasetLabel: 'Illustrative Sample Dataset',
+    datasetLabel: 'SQLite Local Data',
   },
   {
     id: 'teams',
@@ -70,20 +70,24 @@ export const APP_ROUTES: readonly RouteMeta[] = [
 
 export function resolveRouteFromPath(pathname: string): RouteMeta {
   const normalized = pathname.replace(/\/+$/, '') || '/';
-  return (
-    APP_ROUTES.find((route) => route.path === normalized) ?? APP_ROUTES[0]!
-  );
+  if (normalized.startsWith('/tournaments/')) {
+    return APP_ROUTES.find((route) => route.id === 'tournaments') ?? APP_ROUTES[0]!;
+  }
+  return APP_ROUTES.find((route) => route.path === normalized) ?? APP_ROUTES[0]!;
+}
+
+export function extractTournamentId(pathname: string): string | null {
+  const match = /^\/tournaments\/([^/]+)\/?$/.exec(pathname);
+  return match && match[1] ? decodeURIComponent(match[1]) : null;
 }
 
 export function useAppRouter() {
-  const [route, setRoute] = useState<RouteMeta>(() =>
-    resolveRouteFromPath(window.location.pathname),
-  );
+  const [pathname, setPathname] = useState<string>(() => window.location.pathname);
   const [search, setSearch] = useState<string>(() => window.location.search);
 
   useEffect(() => {
     const handlePopState = () => {
-      setRoute(resolveRouteFromPath(window.location.pathname));
+      setPathname(window.location.pathname);
       setSearch(window.location.search);
     };
     window.addEventListener('popstate', handlePopState);
@@ -93,16 +97,19 @@ export function useAppRouter() {
   const navigate = useCallback((target: RouteId | string) => {
     const byId = APP_ROUTES.find((item) => item.id === target);
     const nextUrl = byId ? byId.path : target.startsWith('/') ? target : `/${target}`;
-    const [pathname = '/', rawQuery = ''] = nextUrl.split('?');
+    const [nextPathname = '/', rawQuery = ''] = nextUrl.split('?');
     const queryString = rawQuery ? `?${rawQuery}` : '';
 
-    if (window.location.pathname !== pathname || window.location.search !== queryString) {
-      window.history.pushState({}, '', `${pathname}${queryString}`);
+    if (window.location.pathname !== nextPathname || window.location.search !== queryString) {
+      window.history.pushState({}, '', `${nextPathname}${queryString}`);
     }
-    setRoute(resolveRouteFromPath(pathname));
+    setPathname(nextPathname);
     setSearch(queryString);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  return { route, search, navigate };
+  const route = resolveRouteFromPath(pathname);
+  const tournamentId = extractTournamentId(pathname);
+
+  return { route, search, tournamentId, navigate };
 }

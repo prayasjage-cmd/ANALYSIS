@@ -33,7 +33,11 @@ function main(): void {
     getStatus: () => dbManager.getStatus(),
   };
 
-  const app = createApp({ config, database: databaseFacade });
+  const app = createApp({
+    config,
+    database: databaseFacade,
+    tournaments: dbManager.getRepositories().tournaments,
+  });
 
   const server = app.listen(config.PORT, config.HOST, () => {
     console.log(

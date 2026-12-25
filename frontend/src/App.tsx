@@ -9,6 +9,7 @@ import { ReportsPage } from './pages/ReportsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TacticalMapPage } from './pages/TacticalMapPage';
 import { TeamsPage } from './pages/TeamsPage';
+import { TournamentDetailsPage } from './pages/TournamentDetailsPage';
 import { TournamentsPage } from './pages/TournamentsPage';
 
 export interface AppProps {
@@ -16,7 +17,7 @@ export interface AppProps {
 }
 
 export function App({ clientOptions }: AppProps) {
-  const { route, navigate } = useAppRouter();
+  const { route, tournamentId, navigate } = useAppRouter();
   const { state: systemState, retry } = useSystemStatus(clientOptions);
 
   const renderPage = () => {
@@ -24,7 +25,18 @@ export function App({ clientOptions }: AppProps) {
       case 'dashboard':
         return <DashboardPage onNavigate={navigate} />;
       case 'tournaments':
-        return <TournamentsPage />;
+        return tournamentId ? (
+          <TournamentDetailsPage
+            tournamentId={tournamentId}
+            onBack={() => navigate('tournaments')}
+            clientOptions={clientOptions}
+          />
+        ) : (
+          <TournamentsPage
+            onOpenDetails={(id) => navigate(`/tournaments/${encodeURIComponent(id)}`)}
+            clientOptions={clientOptions}
+          />
+        );
       case 'teams':
         return <TeamsPage />;
       case 'match-analysis':

@@ -6,6 +6,9 @@ import {
   createTeamInputSchema,
   createTeamMembershipInputSchema,
   createTournamentInputSchema,
+  tournamentListQuerySchema,
+  updateTournamentInputSchema,
+  updateTournamentStatusInputSchema,
   upsertMatchResultInputSchema,
   type CreateMatchInput,
   type CreateMatchParticipantInput,
@@ -16,10 +19,15 @@ import {
   type MatchStatusValue,
   type MembershipTypeValue,
   type PlayerRoleValue,
+  type TournamentListQuery,
+  type TournamentListResponse,
+  type TournamentSortBy,
   type TournamentStatusValue,
+  type TournamentSummary,
+  type UpdateTournamentInput,
   type UpsertMatchResultInput,
 } from '@bgmi/shared';
-import type { DatabaseConnection } from './types.js';
+import type { DatabaseConnection, SqlParameter } from './types.js';
 
 export interface MapRow {
   readonly id: string;
@@ -41,6 +49,7 @@ export interface TournamentRow {
   readonly endDate: string | null;
   readonly status: TournamentStatusValue;
   readonly description: string | null;
+  readonly archivedAt: string | null;
   readonly createdAt: string;
   readonly updatedAt: string;
 }
@@ -179,6 +188,21 @@ export class MapRepository {
   }
 }
 
+const TOURNAMENT_SORT_COLUMNS: Record<TournamentSortBy, string> = {
+  name: 'name COLLATE NOCASE',
+  startDate: 'start_date',
+  endDate: 'end_date',
+  status: 'status',
+  createdAt: 'created_at',
+};
+
+const TOURNAMENT_SELECT = `
+  id, name, organizer, region, format,
+  start_date AS startDate, end_date AS endDate,
+  status, description, archived_at AS archivedAt,
+  created_at AS createdAt, updated_at AS updatedAt
+`;
+
 export class TournamentRepository {
   constructor(private readonly conn: DatabaseConnection) {}
 
@@ -189,8 +213,8 @@ export class TournamentRepository {
 
     this.conn.run(
       `INSERT INTO tournaments (
-        id, name, organizer, region, format, start_date, end_date, status, description, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        id, name, organizer, region, format, start_date, end_date, status, description, archived_at, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
       [
         id,
         data.name,
@@ -211,25 +235,191 @@ export class TournamentRepository {
 
   public findById(id: string): TournamentRow | undefined {
     return this.conn.get<TournamentRow>(
-      `SELECT
-        id, name, organizer, region, format,
-        start_date AS startDate, end_date AS endDate,
-        status, description,
-        created_at AS createdAt, updated_at AS updatedAt
-      FROM tournaments WHERE id = ?`,
+      `SELECT ${TOURNAMENT_SELECT} FROM tournaments WHERE id = ?`,
       [id],
     );
   }
 
   public list(): TournamentRow[] {
     return this.conn.all<TournamentRow>(
-      `SELECT
-        id, name, organizer, region, format,
-        start_date AS startDate, end_date AS endDate,
-        status, description,
-        created_at AS createdAt, updated_at AS updatedAt
-      FROM tournaments ORDER BY start_date DESC, created_at DESC`,
+      `SELECT ${TOURNAMENT_SELECT}
+       FROM tournaments
+       ORDER BY start_date DESC, created_at DESC`,
     );
+  }
+
+  public listFiltered(rawQuery: Partial<TournamentListQuery> = {}): TournamentListResponse {
+    const query = tournamentListQuerySchema.parse({
+      ...rawQuery,
+      includeArchived:
+        rawQuery.includeArchived === undefined
+          ? undefined
+          : rawQuery.includeArchived
+            ? 'true'
+            : 'false',
+    });
+
+    const clauses: string[] = [];
+    const params: SqlParameter[] = [];
+
+    if (!query.includeArchived) {
+      clauses.push('archived_at IS NULL');
+    }
+
+    if (query.search && query.search.trim().length > 0) {
+      const pattern = `%${query.search.trim()}%`;
+      clauses.push('(name LIKE ? COLLATE NOCASE OR organizer LIKE ? COLLATE NOCASE)');
+      params.push(pattern, pattern);
+    }
+
+    if (query.status) {
+      clauses.push('status = ?');
+      params.push(query.status);
+    }
+
+    if (query.region) {
+      clauses.push('region = ?');
+      params.push(query.region);
+    }
+
+    if (query.startDate) {
+      clauses.push('(end_date >= ? OR (end_date IS NULL AND start_date >= ?))');
+      params.push(query.startDate, query.startDate);
+    }
+
+    if (query.endDate) {
+      clauses.push('(start_date <= ? OR (start_date IS NULL AND end_date <= ?))');
+      params.push(query.endDate, query.endDate);
+    }
+
+    const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : '';
+    const countRow = this.conn.get<{ total: number }>(
+      `SELECT COUNT(*) AS total FROM tournaments ${whereSql}`,
+      params,
+    );
+    const total = countRow?.total ?? 0;
+    const totalPages = total === 0 ? 0 : Math.ceil(total / query.limit);
+    const offset = (query.page - 1) * query.limit;
+
+    const orderColumn = TOURNAMENT_SORT_COLUMNS[query.sortBy];
+    const orderDirection = query.sortOrder === 'asc' ? 'ASC' : 'DESC';
+
+    const items = this.conn.all<TournamentRow>(
+      `SELECT ${TOURNAMENT_SELECT}
+       FROM tournaments
+       ${whereSql}
+       ORDER BY (${orderColumn} IS NULL) ASC, ${orderColumn} ${orderDirection}, created_at DESC
+       LIMIT ? OFFSET ?`,
+      [...params, query.limit, offset],
+    );
+
+    const summaryRow = this.conn.get<TournamentSummary>(
+      `SELECT
+        SUM(CASE WHEN archived_at IS NULL THEN 1 ELSE 0 END) AS total,
+        SUM(CASE WHEN archived_at IS NULL AND status = 'active' THEN 1 ELSE 0 END) AS active,
+        SUM(CASE WHEN archived_at IS NULL AND status = 'upcoming' THEN 1 ELSE 0 END) AS upcoming,
+        SUM(CASE WHEN archived_at IS NULL AND status = 'completed' THEN 1 ELSE 0 END) AS completed,
+        SUM(CASE WHEN archived_at IS NULL AND status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled,
+        SUM(CASE WHEN archived_at IS NOT NULL THEN 1 ELSE 0 END) AS archived
+      FROM tournaments`,
+    );
+
+    const regionRows = this.conn.all<{ region: string }>(
+      `SELECT DISTINCT region
+       FROM tournaments
+       WHERE region IS NOT NULL
+         ${query.includeArchived ? '' : 'AND archived_at IS NULL'}
+       ORDER BY region ASC`,
+    );
+
+    return {
+      items,
+      pagination: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages,
+      },
+      summary: {
+        total: summaryRow?.total ?? 0,
+        active: summaryRow?.active ?? 0,
+        upcoming: summaryRow?.upcoming ?? 0,
+        completed: summaryRow?.completed ?? 0,
+        cancelled: summaryRow?.cancelled ?? 0,
+        archived: summaryRow?.archived ?? 0,
+      },
+      regions: regionRows.map((row) => row.region),
+    };
+  }
+
+  public update(id: string, input: UpdateTournamentInput): TournamentRow | undefined {
+    const existing = this.findById(id);
+    if (!existing) return undefined;
+
+    const data = updateTournamentInputSchema.parse(input);
+    const now = new Date().toISOString();
+
+    this.conn.run(
+      `UPDATE tournaments
+       SET
+         name = ?,
+         organizer = ?,
+         region = ?,
+         format = ?,
+         start_date = ?,
+         end_date = ?,
+         status = ?,
+         description = ?,
+         updated_at = ?
+       WHERE id = ?`,
+      [
+        data.name,
+        data.organizer,
+        data.region,
+        data.format,
+        data.startDate,
+        data.endDate,
+        data.status,
+        data.description,
+        now,
+        id,
+      ],
+    );
+
+    return this.findById(id);
+  }
+
+  public updateStatus(id: string, rawStatus: TournamentStatusValue): TournamentRow | undefined {
+    const existing = this.findById(id);
+    if (!existing) return undefined;
+
+    const { status } = updateTournamentStatusInputSchema.parse({ status: rawStatus });
+    const now = new Date().toISOString();
+
+    this.conn.run('UPDATE tournaments SET status = ?, updated_at = ? WHERE id = ?', [
+      status,
+      now,
+      id,
+    ]);
+
+    return this.findById(id);
+  }
+
+  public archive(id: string): TournamentRow | undefined {
+    const existing = this.findById(id);
+    if (!existing) return undefined;
+
+    if (existing.archivedAt !== null) {
+      return existing;
+    }
+
+    const now = new Date().toISOString();
+    this.conn.run(
+      'UPDATE tournaments SET archived_at = COALESCE(archived_at, ?), updated_at = ? WHERE id = ?',
+      [now, now, id],
+    );
+
+    return this.findById(id);
   }
 
   public deleteById(id: string): boolean {

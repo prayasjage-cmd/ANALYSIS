@@ -3,9 +3,17 @@ import {
   healthResponseSchema,
   mapCatalogResponseSchema,
   systemInfoResponseSchema,
+  tournamentListResponseSchema,
+  tournamentRecordSchema,
+  type CreateTournamentInput,
   type HealthResponse,
   type MapCatalogResponse,
   type SystemInfoResponse,
+  type TournamentListQuery,
+  type TournamentListResponse,
+  type TournamentRecord,
+  type TournamentStatusValue,
+  type UpdateTournamentInput,
 } from '@bgmi/shared';
 import type { z } from 'zod';
 
@@ -110,6 +118,59 @@ export function createApiClient(options: ApiClientOptions = {}) {
     },
     getMapCatalog(signal?: AbortSignal): Promise<MapCatalogResponse> {
       return request('/maps/catalog', mapCatalogResponseSchema, { signal });
+    },
+    listTournaments(
+      params: Partial<TournamentListQuery> = {},
+      signal?: AbortSignal,
+    ): Promise<TournamentListResponse> {
+      const searchParams = new URLSearchParams();
+      if (params.search && params.search.trim().length > 0) {
+        searchParams.set('search', params.search.trim());
+      }
+      if (params.status) searchParams.set('status', params.status);
+      if (params.region) searchParams.set('region', params.region);
+      if (params.startDate) searchParams.set('startDate', params.startDate);
+      if (params.endDate) searchParams.set('endDate', params.endDate);
+      if (params.includeArchived) searchParams.set('includeArchived', 'true');
+      if (params.sortBy) searchParams.set('sortBy', params.sortBy);
+      if (params.sortOrder) searchParams.set('sortOrder', params.sortOrder);
+      if (params.page !== undefined) searchParams.set('page', String(params.page));
+      if (params.limit !== undefined) searchParams.set('limit', String(params.limit));
+      const qs = searchParams.toString();
+      return request(`/tournaments${qs ? `?${qs}` : ''}`, tournamentListResponseSchema, {
+        signal,
+      });
+    },
+    getTournament(id: string, signal?: AbortSignal): Promise<TournamentRecord> {
+      return request(`/tournaments/${encodeURIComponent(id)}`, tournamentRecordSchema, {
+        signal,
+      });
+    },
+    createTournament(input: CreateTournamentInput): Promise<TournamentRecord> {
+      return request('/tournaments', tournamentRecordSchema, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      });
+    },
+    updateTournament(id: string, input: UpdateTournamentInput): Promise<TournamentRecord> {
+      return request(`/tournaments/${encodeURIComponent(id)}`, tournamentRecordSchema, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      });
+    },
+    updateTournamentStatus(id: string, status: TournamentStatusValue): Promise<TournamentRecord> {
+      return request(`/tournaments/${encodeURIComponent(id)}/status`, tournamentRecordSchema, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+    },
+    archiveTournament(id: string): Promise<TournamentRecord> {
+      return request(`/tournaments/${encodeURIComponent(id)}/archive`, tournamentRecordSchema, {
+        method: 'PATCH',
+      });
     },
   };
 }

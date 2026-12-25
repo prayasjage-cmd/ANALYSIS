@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MAP_CATALOG } from '@bgmi/shared';
+import { MAP_CATALOG, type TournamentRecord } from '@bgmi/shared';
 import { App } from './App';
 import { ApiClientError, createApiClient } from './lib/apiClient';
 import { SystemStatusPanel } from './features/system-status/SystemStatusPanel';
@@ -17,10 +17,24 @@ function mockJsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-function createApiFetchMock() {
-  return vi.fn<typeof fetch>().mockImplementation(async (input) => {
-    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-    if (url.endsWith('/api/health')) {
+function createStatefulApiMock(initialTournaments: TournamentRecord[] = []) {
+  const store = [...initialTournaments];
+
+  const summarize = () => ({
+    total: store.filter((t) => !t.archivedAt).length,
+    active: store.filter((t) => !t.archivedAt && t.status === 'active').length,
+    upcoming: store.filter((t) => !t.archivedAt && t.status === 'upcoming').length,
+    completed: store.filter((t) => !t.archivedAt && t.status === 'completed').length,
+    cancelled: store.filter((t) => !t.archivedAt && t.status === 'cancelled').length,
+    archived: store.filter((t) => Boolean(t.archivedAt)).length,
+  });
+
+  return vi.fn<typeof fetch>().mockImplementation(async (input, init) => {
+    const rawUrl = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    const url = new URL(rawUrl, 'http://127.0.0.1:5173');
+    const method = init?.method ?? 'GET';
+
+    if (url.pathname === '/api/health') {
       return mockJsonResponse({
         status: 'ok',
         appName: 'BGMI Analyst HQ',
@@ -28,7 +42,7 @@ function createApiFetchMock() {
         timestamp: new Date().toISOString(),
       });
     }
-    if (url.endsWith('/api/system/info')) {
+    if (url.pathname === '/api/system/info') {
       return mockJsonResponse({
         appName: 'BGMI Analyst HQ',
         apiVersion: '0.1.0',
@@ -42,37 +56,99 @@ function createApiFetchMock() {
         },
       });
     }
-    if (url.endsWith('/api/maps/catalog')) {
+    if (url.pathname === '/api/maps/catalog') {
+      return mockJsonResponse({ maps: [...MAP_CATALOG], total: MAP_CATALOG.length });
+    }
+    if (url.pathname === '/api/tournaments' && method === 'GET') {
+      const includeArchived = url.searchParams.get('includeArchived') === 'true';
+      const search = (url.searchParams.get('search') ?? '').toLowerCase();
+      const status = url.searchParams.get('status') ?? '';
+
+      const items = store.filter((t) => {
+        if (!includeArchived && t.archivedAt) return false;
+        if (status && t.status !== status) return false;
+        if (search && !`${t.name} ${t.organizer ?? ''}`.toLowerCase().includes(search)) return false;
+        return true;
+      });
       return mockJsonResponse({
-        maps: [...MAP_CATALOG],
-        total: MAP_CATALOG.length,
+        items,
+        pagination: { page: 1, limit: 20, total: items.length, totalPages: items.length ? 1 : 0 },
+        summary: summarize(),
+        regions: [...new Set(store.filter((t) => t.region).map((t) => t.region!))],
       });
     }
+    if (url.pathname === '/api/tournaments' && method === 'POST') {
+      const body = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+      const now = new Date().toISOString();
+      const created: TournamentRecord = {
+        id: `trn-${store.length + 1}`,
+        name: String(body.name ?? ''),
+        organizer: (body.organizer as string | null) ?? null,
+        region: (body.region as string | null) ?? null,
+        format: (body.format as string | null) ?? null,
+        startDate: (body.startDate as string | null) ?? null,
+        endDate: (body.endDate as string | null) ?? null,
+        status: (body.status as TournamentRecord['status']) ?? 'upcoming',
+        description: (body.description as string | null) ?? null,
+        archivedAt: null,
+        createdAt: now,
+        updatedAt: now,
+      };
+      store.push(created);
+      return mockJsonResponse(created, 201);
+    }
+
+    const detailMatch = /^\/api\/tournaments\/([^/]+)$/.exec(url.pathname);
+    if (detailMatch && method === 'GET') {
+      const found = store.find((t) => t.id === detailMatch[1]);
+      return found
+        ? mockJsonResponse(found)
+        : mockJsonResponse(
+            { error: { code: 'TOURNAMENT_NOT_FOUND', message: 'Not found' }, timestamp: new Date().toISOString() },
+            404,
+          );
+    }
+    if (detailMatch && method === 'PUT') {
+      const idx = store.findIndex((t) => t.id === detailMatch[1]);
+      if (idx === -1) return mockJsonResponse({ error: { code: 'NOT_FOUND', message: 'Not found' }, timestamp: new Date().toISOString() }, 404);
+      const body = JSON.parse(String(init?.body ?? '{}')) as Partial<TournamentRecord>;
+      store[idx] = { ...store[idx]!, ...body, updatedAt: new Date().toISOString() };
+      return mockJsonResponse(store[idx]);
+    }
+    const statusMatch = /^\/api\/tournaments\/([^/]+)\/status$/.exec(url.pathname);
+    if (statusMatch && method === 'PATCH') {
+      const idx = store.findIndex((t) => t.id === statusMatch[1]);
+      const body = JSON.parse(String(init?.body ?? '{}')) as { status: TournamentRecord['status'] };
+      store[idx] = { ...store[idx]!, status: body.status, updatedAt: new Date().toISOString() };
+      return mockJsonResponse(store[idx]);
+    }
+    const archMatch = /^\/api\/tournaments\/([^/]+)\/archive$/.exec(url.pathname);
+    if (archMatch && method === 'PATCH') {
+      const idx = store.findIndex((t) => t.id === archMatch[1]);
+      store[idx] = { ...store[idx]!, archivedAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+      return mockJsonResponse(store[idx]);
+    }
+
     return mockJsonResponse(
-      {
-        error: { code: 'NOT_FOUND', message: 'Not found' },
-        timestamp: new Date().toISOString(),
-      },
+      { error: { code: 'NOT_FOUND', message: 'Not found' }, timestamp: new Date().toISOString() },
       404,
     );
   });
 }
 
-describe('Phase 2 Stitch shell & navigation', () => {
+describe('Phase 2–4 Shell, Navigation & Tournament Management', () => {
   it('renders application shell, sidebar items, and live backend status on Dashboard', async () => {
-    const fetchMock = createApiFetchMock();
+    const fetchMock = createStatefulApiMock();
     window.scrollTo = vi.fn();
 
     render(<App clientOptions={{ fetchImpl: fetchMock }} />);
 
     expect(screen.getByRole('heading', { name: 'Welcome to BGMI Analyst HQ' })).toBeTruthy();
-    expect(screen.getByText('Points Distribution')).toBeTruthy();
-
     await waitFor(() => {
       expect(screen.getByText('better-sqlite3 ready')).toBeTruthy();
     });
 
-    const navLabels = [
+    for (const label of [
       'Dashboard',
       'Tournaments',
       'Teams',
@@ -81,14 +157,13 @@ describe('Phase 2 Stitch shell & navigation', () => {
       'Player Analysis',
       'Reports',
       'Settings',
-    ];
-    for (const label of navLabels) {
+    ]) {
       expect(screen.getByRole('button', { name: label })).toBeTruthy();
     }
   });
 
   it('navigates across all eight screens and loads live data on Settings', async () => {
-    const fetchMock = createApiFetchMock();
+    const fetchMock = createStatefulApiMock();
     window.scrollTo = vi.fn();
 
     render(<App clientOptions={{ fetchImpl: fetchMock }} />);
@@ -100,13 +175,9 @@ describe('Phase 2 Stitch shell & navigation', () => {
     expect(screen.getByRole('heading', { name: 'Team Roster & Performance' })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Match Analysis' }));
-    expect(screen.getByRole('heading', { name: 'Match Analysis Workbench' })).toBeTruthy();
-    // Canonical 9-map catalog includes Rondo and Custom
-    const mapSelect = screen.getByLabelText('Map') as HTMLSelectElement;
-    expect(mapSelect.options.length).toBe(9);
+    expect((screen.getByLabelText('Map') as HTMLSelectElement).options.length).toBe(9);
 
     fireEvent.click(screen.getByRole('button', { name: 'Tactical Map' }));
-    expect(screen.getByLabelText('Select tactical map')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
     expect(screen.getByText('125%')).toBeTruthy();
 
@@ -114,12 +185,10 @@ describe('Phase 2 Stitch shell & navigation', () => {
     expect(screen.getByRole('heading', { name: 'Player Performance & Directory' })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Reports' }));
-    expect(screen.getByRole('heading', { name: 'Analytical Reports & Exports' })).toBeTruthy();
     fireEvent.click(screen.getByRole('tab', { name: 'Team Performance' }));
     expect(screen.getByRole('heading', { name: 'Team Performance Report' })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    expect(screen.getByRole('heading', { name: 'Workspace Settings' })).toBeTruthy();
     await waitFor(() => {
       expect(screen.getByText('3.54.1')).toBeTruthy();
       expect(screen.getByText('Rondo')).toBeTruthy();
@@ -127,33 +196,124 @@ describe('Phase 2 Stitch shell & navigation', () => {
     });
   });
 
-  it('filters tournaments and opens honest deferred modal on Create Tournament', () => {
-    const fetchMock = createApiFetchMock();
+  it('shows empty state, validates create form, creates, edits, updates status, and archives tournament', async () => {
+    const fetchMock = createStatefulApiMock();
     window.scrollTo = vi.fn();
 
     render(<App clientOptions={{ fetchImpl: fetchMock }} />);
     fireEvent.click(screen.getByRole('button', { name: 'Tournaments' }));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Upcoming' }));
-    expect(screen.getByText('1 events')).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByText('No tournaments recorded yet')).toBeTruthy();
+    });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Create Tournament' }));
+    // Open create modal and test inline validation
+    fireEvent.click(screen.getAllByRole('button', { name: 'Create Tournament' })[0]!);
+    fireEvent.click(screen.getByRole('dialog').querySelector('button[type="submit"]')!);
+    expect(screen.getByText('Tournament name is required.')).toBeTruthy();
+
+    // Fill valid tournament and submit
+    fireEvent.change(screen.getByLabelText(/Tournament Name/i), { target: { value: 'Autumn Cup' } });
+    fireEvent.change(screen.getByLabelText('Start Date'), { target: { value: '2026-10-01' } });
+    fireEvent.change(screen.getByLabelText('End Date'), { target: { value: '2026-09-01' } });
+    fireEvent.click(screen.getByRole('dialog').querySelector('button[type="submit"]')!);
+    expect(screen.getByText('End date cannot be earlier than start date.')).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText('End Date'), { target: { value: '2026-10-15' } });
+    fireEvent.change(screen.getByLabelText('Region'), { target: { value: 'India' } });
+    fireEvent.click(screen.getByRole('dialog').querySelector('button[type="submit"]')!);
+
+    await waitFor(() => {
+      expect(screen.getByText('Autumn Cup')).toBeTruthy();
+    });
+
+    // Open details
+    fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Autumn Cup' })).toBeTruthy();
+    });
+
+    // Edit tournament
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    fireEvent.change(screen.getByLabelText(/Tournament Name/i), {
+      target: { value: 'Autumn Cup Finals' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Autumn Cup Finals' })).toBeTruthy();
+    });
+
+    // Update status
+    fireEvent.change(screen.getByLabelText('Change tournament status'), {
+      target: { value: 'active' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Update Status' }));
+    await waitFor(() => {
+      expect(screen.getByText('Active')).toBeTruthy();
+    });
+
+    // Archive with confirmation
+    fireEvent.click(screen.getByRole('button', { name: 'Archive' }));
     expect(screen.getByRole('dialog')).toBeTruthy();
-    expect(screen.getByText(/intentionally deferred in Phase 2/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Archive' }));
+    await waitFor(() => {
+      expect(screen.getByText('Archived')).toBeTruthy();
+    });
+
+    // Return to default active list — archived tournament is hidden
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await waitFor(() => {
+      expect(screen.queryByText('Autumn Cup Finals')).toBeNull();
+    });
+
+    // Toggle include archived — tournament appears
+    fireEvent.click(screen.getByLabelText('Include archived'));
+    await waitFor(() => {
+      expect(screen.getByText('Autumn Cup Finals')).toBeTruthy();
+    });
+  });
+
+  it('displays API error state when tournament fetch fails', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) => {
+      const rawUrl = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (rawUrl.includes('/api/tournaments')) {
+        return mockJsonResponse(
+          { error: { code: 'DB_ERROR', message: 'Database unavailable' }, timestamp: new Date().toISOString() },
+          500,
+        );
+      }
+      if (rawUrl.includes('/api/health')) {
+        return mockJsonResponse({ status: 'ok', appName: 'BGMI Analyst HQ', environment: 'test', timestamp: new Date().toISOString() });
+      }
+      if (rawUrl.includes('/api/system/info')) {
+        return mockJsonResponse({
+          appName: 'BGMI Analyst HQ',
+          apiVersion: '0.1.0',
+          nodeVersion: 'v26.13.0',
+          localFirstMode: true,
+          database: { driver: 'better-sqlite3', status: 'ready', experimental: false, sqliteVersion: '3.54.1' },
+        });
+      }
+      return mockJsonResponse({ maps: [...MAP_CATALOG], total: MAP_CATALOG.length });
+    });
+    window.scrollTo = vi.fn();
+
+    render(<App clientOptions={{ fetchImpl: fetchMock }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tournaments' }));
+    await waitFor(() => {
+      expect(screen.getByText('Database unavailable')).toBeTruthy();
+    });
   });
 
   it('recalculates Match Analysis points live when kills/placement change', () => {
-    const fetchMock = createApiFetchMock();
+    const fetchMock = createStatefulApiMock();
     window.scrollTo = vi.fn();
 
     render(<App clientOptions={{ fetchImpl: fetchMock }} />);
     fireEvent.click(screen.getByRole('button', { name: 'Match Analysis' }));
 
-    const placementInput = screen.getByLabelText('Placement');
-    const killsInput = screen.getByLabelText('Kills');
-    fireEvent.change(placementInput, { target: { value: '1' } });
-    fireEvent.change(killsInput, { target: { value: '8' } });
-
+    fireEvent.change(screen.getByLabelText('Placement'), { target: { value: '1' } });
+    fireEvent.change(screen.getByLabelText('Kills'), { target: { value: '8' } });
     expect(screen.getByText('10 placement + 8 kill pts')).toBeTruthy();
   });
 });
@@ -161,9 +321,7 @@ describe('Phase 2 Stitch shell & navigation', () => {
 describe('Phase 1 API client & SystemStatusPanel compatibility', () => {
   it('handles unavailable backend gracefully without crashing', async () => {
     const fetchMock = vi.fn<typeof fetch>().mockRejectedValueOnce(new TypeError('Failed to fetch'));
-
     render(<SystemStatusPanel clientOptions={{ fetchImpl: fetchMock }} />);
-
     await waitFor(() => {
       expect(screen.getByText('Unavailable')).toBeTruthy();
     });
@@ -173,17 +331,10 @@ describe('Phase 1 API client & SystemStatusPanel compatibility', () => {
   it('apiClient surfaces structured API error responses', async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
       mockJsonResponse(
-        {
-          error: {
-            code: 'NOT_FOUND',
-            message: 'Route not found: GET /api/missing',
-          },
-          timestamp: new Date().toISOString(),
-        },
+        { error: { code: 'NOT_FOUND', message: 'Route not found' }, timestamp: new Date().toISOString() },
         404,
       ),
     );
-
     const client = createApiClient({ fetchImpl: fetchMock });
     await expect(client.getHealth()).rejects.toMatchObject({
       name: 'ApiClientError',

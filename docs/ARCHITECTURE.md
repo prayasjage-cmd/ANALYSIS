@@ -33,13 +33,19 @@ React 19 + TypeScript + Vite client:
 - `src/components/`, `src/features/`, `src/app/`: Minimal technical shell for Phase 1; prepared for Phase 2 Stitch UI integration.
 - Uses only locally bundled code, system fonts, and `lucide-react` icons — zero external CDN dependencies.
 
-## 3. API Surface (Phase 1)
+## 3. API Surface (Phase 4)
 
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/health` | Service status, app name, environment, ISO timestamp |
 | `GET` | `/api/system/info` | App name, API version, Node.js runtime version, `localFirstMode`, SQLite driver status (no paths, secrets, or env vars) |
 | `GET` | `/api/maps/catalog` | Canonical 9-entry BGMI map catalog with stable IDs |
+| `GET` | `/api/tournaments` | Filtered, sorted, paginated tournaments from SQLite (excludes archived by default) |
+| `POST` | `/api/tournaments` | Create tournament (Zod + SQLite calendar-date & range validation) |
+| `GET` | `/api/tournaments/:id` | Retrieve single tournament by ID |
+| `PUT` | `/api/tournaments/:id` | Full-resource update of editable tournament fields |
+| `PATCH` | `/api/tournaments/:id/status` | Controlled status transition (`upcoming \| active \| completed \| cancelled`) |
+| `PATCH` | `/api/tournaments/:id/archive` | Idempotent non-destructive archival (`archived_at`) |
 | `*` | Unknown routes | Structured HTTP `404` JSON response (`error.code = "NOT_FOUND"`) |
 
 ## 4. Local Security Strategy

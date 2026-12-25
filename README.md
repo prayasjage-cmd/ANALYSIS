@@ -2,7 +2,7 @@
 
 A professional, **local-first** BGMI/PUBG esports analysis workstation running directly on Windows 11.
 
-> **Current Status:** Phase 3 — Database Architecture is implemented (`001_initial_schema.sql`, checksummed migration runner, idempotent 9-map seed, shared Zod 4 entity schemas, typed repositories, and centralized `DatabaseManager` with WAL + foreign keys). Full domain CRUD APIs, exports, and map editing remain deferred to later phases. See [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md).
+> **Current Status:** Phase 4 — Tournament Management is implemented and backed by SQLite (`/api/tournaments`, real list/search/filter/sort/create/details/edit/status/archive flows). Team, player, and match CRUD remain deferred to later phases. See [docs/PHASE_4_REPORT.md](docs/PHASE_4_REPORT.md).
 
 ## Architecture Overview
 
